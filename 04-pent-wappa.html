@@ -32,8 +32,12 @@
   /* ---------- 헤더 ---------- */
   header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
     padding:12px 20px;background:rgba(8,11,20,.78);
-    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
     border-bottom:1px solid var(--border)}
+  /* 주의: 모바일에서는 헤더에 backdrop-filter 금지 — fixed 자식(.ctrl)의 containing block이
+     헤더로 바뀌어 하단 바가 헤더 위로 붙는 버그가 난다 */
+  @media (min-width:861px){
+    header{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+  }
   header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
   .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
@@ -132,21 +136,22 @@
   .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
   body.noko .ko{display:none}
   .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+  .yg{white-space:nowrap}
 
   /* ---------- 모바일 ---------- */
   @media (max-width:860px){
     main{flex-direction:column;padding:14px 14px 104px;gap:14px}
     #left{position:static;width:100%;min-width:0}
     #right{width:100%;min-width:0;max-height:none}
-    header{padding:10px 14px}
+    header{padding:10px 14px;background:rgba(9,12,21,.97)}
     .vtitle{display:none}
-    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:center;
-      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:wrap;justify-content:center;
+      gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
       background:rgba(8,11,20,.9);
       backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
       border-top:1px solid var(--border)}
-    .seg button{padding:7px 11px}
-    .pill{padding:9px 14px}
+    .seg button{padding:6px 9px;font-size:12px}
+    .pill{padding:8px 12px;font-size:12px}
   }
 </style>
 </head>
@@ -184,23 +189,23 @@
   <section id="right">
     <div id="status">자막 목록</div>
     <div id="lines">
-<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:04</span></div><div class="ja">こんな事件<span class="yomi">(じけん)</span>ばっかり担当<span class="yomi">(たんとう)</span>してたら病み<span class="yomi">(やみ)</span>ます</div><div class="ko">이런 사건만 담당하면 병</div></div>
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:04</span></div><div class="ja">こんな<span class="yg">事件<span class="yomi">(じけん)</span></span>ばっかり<span class="yg">担当<span class="yomi">(たんとう)</span></span>してたら<span class="yg">病み<span class="yomi">(やみ)</span></span>ます</div><div class="ko">이런 사건만 담당하면 병</div></div>
 <div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:06</span></div><div class="ja">よね。</div><div class="ko">그래.</div></div>
-<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:07</span></div><div class="ja">君<span class="yomi">(きみ)</span>はここで怪しい<span class="yomi">(あやしい)</span>人<span class="yomi">(ひと)</span>を見<span class="yomi">(み)</span>なかったかい。</div><div class="ko">너는 여기에서 수상한 사람을 보지 않았을까.</div></div>
-<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:11</span></div><div class="ja">密談<span class="yomi">(みつだん)</span>。</div><div class="ko">밀담.</div></div>
-<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:47</span></div><div class="ja">ちょっと待て<span class="yomi">(まて)</span>、内<span class="yomi">(うち)</span>梨<span class="yomi">(なし)</span>君<span class="yomi">(くん)</span>。</div><div class="ko">조금 기다려, 우치나시 군.</div></div>
-<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:54</span></div><div class="ja">俺<span class="yomi">(おれ)</span>はむしろ事件<span class="yomi">(じけん)</span>のことを考え<span class="yomi">(かんがえ)</span>ていないと</div><div class="ko">나는 오히려 사건에 대해 생각하지 않는다.</div></div>
-<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:57</span></div><div class="ja">落ち着か<span class="yomi">(おちつか)</span>ない。事件<span class="yomi">(じけん)</span>が伴侶<span class="yomi">(はんりょ)</span>だからな。</div><div class="ko">침착하지 않는다. 사건이 반려이니까.</div></div>
-<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">01:00</span></div><div class="ja">真顔<span class="yomi">(まがお)</span>でそんなこと言う<span class="yomi">(いう)</span>人<span class="yomi">(ひと)</span>がいるなんて。</div><div class="ko">진정한 얼굴로 그런 말하는 사람이 있다니.</div></div>
-<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">01:02</span></div><div class="ja">なんだこの落書き<span class="yomi">(らくがき)</span>。</div><div class="ko">뭐야 이 낙서.</div></div>
-<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">01:05</span></div><div class="ja">あの切り<span class="yomi">(きり)</span>雨<span class="yomi">(う)</span>[音楽<span class="yomi">(おんがく)</span>]警部補<span class="yomi">(けいぶほ)</span>がタジタジに。</div><div class="ko">그 빗소리 [음악] 경부보가 타지타지에.</div></div>
-<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">01:08</span></div><div class="ja">ぜひ私<span class="yomi">(わたし)</span>を1番<span class="yomi">(ばん)</span>弟子<span class="yomi">(でし)</span>にしてください。</div><div class="ko">꼭 나를 1번 제자로 해 주세요.</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:07</span></div><div class="ja"><span class="yg">君<span class="yomi">(きみ)</span></span>はここで<span class="yg">怪しい<span class="yomi">(あやしい)</span></span><span class="yg">人<span class="yomi">(ひと)</span></span>を<span class="yg">見<span class="yomi">(み)</span></span>なかったかい。</div><div class="ko">너는 여기에서 수상한 사람을 보지 않았을까.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:11</span></div><div class="ja"><span class="yg">密談<span class="yomi">(みつだん)</span></span>。</div><div class="ko">밀담.</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:47</span></div><div class="ja">ちょっと<span class="yg">待て<span class="yomi">(まて)</span></span>、<span class="yg">内<span class="yomi">(うち)</span></span><span class="yg">梨<span class="yomi">(なし)</span></span><span class="yg">君<span class="yomi">(くん)</span></span>。</div><div class="ko">조금 기다려, 우치나시 군.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:54</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>はむしろ<span class="yg">事件<span class="yomi">(じけん)</span></span>のことを<span class="yg">考え<span class="yomi">(かんがえ)</span></span>ていないと</div><div class="ko">나는 오히려 사건에 대해 생각하지 않는다.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:57</span></div><div class="ja"><span class="yg">落ち着か<span class="yomi">(おちつか)</span></span>ない。<span class="yg">事件<span class="yomi">(じけん)</span></span>が<span class="yg">伴侶<span class="yomi">(はんりょ)</span></span>だからな。</div><div class="ko">침착하지 않는다. 사건이 반려이니까.</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">01:00</span></div><div class="ja"><span class="yg">真顔<span class="yomi">(まがお)</span></span>でそんなこと<span class="yg">言う<span class="yomi">(いう)</span></span><span class="yg">人<span class="yomi">(ひと)</span></span>がいるなんて。</div><div class="ko">진정한 얼굴로 그런 말하는 사람이 있다니.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">01:02</span></div><div class="ja">なんだこの<span class="yg">落書き<span class="yomi">(らくがき)</span></span>。</div><div class="ko">뭐야 이 낙서.</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">01:05</span></div><div class="ja">あの<span class="yg">切り<span class="yomi">(きり)</span></span><span class="yg">雨<span class="yomi">(う)</span></span>[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]<span class="yg">警部補<span class="yomi">(けいぶほ)</span></span>がタジタジに。</div><div class="ko">그 빗소리 [음악] 경부보가 타지타지에.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">01:08</span></div><div class="ja">ぜひ<span class="yg">私<span class="yomi">(わたし)</span></span>を1<span class="yg">番<span class="yomi">(ばん)</span></span><span class="yg">弟子<span class="yomi">(でし)</span></span>にしてください。</div><div class="ko">꼭 나를 1번 제자로 해 주세요.</div></div>
 <div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">01:11</span></div><div class="ja">ああ、そうだな。</div><div class="ko">아, 맞아.</div></div>
-<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">01:13</span></div><div class="ja">俺<span class="yomi">(おれ)</span>は刑事<span class="yomi">(けいじ)</span>だ。</div><div class="ko">나는 형사다.</div></div>
-<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">01:14</span></div><div class="ja">例え<span class="yomi">(たとえ)</span>社会<span class="yomi">(しゃかい)</span>的<span class="yomi">(てき)</span>に終わろ<span class="yomi">(おわろ)</span>うと</div><div class="ko">비록 사회적으로 끝내자.</div></div>
-<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">01:17</span></div><div class="ja">命<span class="yomi">(いのち)</span>に勝る<span class="yomi">(まさる)</span>ものなし。</div><div class="ko">생명을 이기는 것 없음.</div></div>
-<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">01:28</span></div><div class="ja">驚い<span class="yomi">(おどろい)</span>てくれる第<span class="yomi">(だい)</span>3者<span class="yomi">(しゃ)</span>の反応<span class="yomi">(はんのう)</span>がないと</div><div class="ko">놀라게 하는 제3자의 반응이 없으면</div></div>
-<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">01:31</span></div><div class="ja">謎<span class="yomi">(なぞ)</span>を解い<span class="yomi">(とい)</span>ても何やら<span class="yomi">(なにやら)</span>心許ない<span class="yomi">(こころもとない)</span>な。</div><div class="ko">수수께끼를 풀어도 아무래도 허락하지 마.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">01:13</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>は<span class="yg">刑事<span class="yomi">(けいじ)</span></span>だ。</div><div class="ko">나는 형사다.</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">01:14</span></div><div class="ja"><span class="yg">例え<span class="yomi">(たとえ)</span></span><span class="yg">社会<span class="yomi">(しゃかい)</span></span><span class="yg">的<span class="yomi">(てき)</span></span>に<span class="yg">終わろ<span class="yomi">(おわろ)</span></span>うと</div><div class="ko">비록 사회적으로 끝내자.</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">01:17</span></div><div class="ja"><span class="yg">命<span class="yomi">(いのち)</span></span>に<span class="yg">勝る<span class="yomi">(まさる)</span></span>ものなし。</div><div class="ko">생명을 이기는 것 없음.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">01:28</span></div><div class="ja"><span class="yg">驚い<span class="yomi">(おどろい)</span></span>てくれる<span class="yg">第<span class="yomi">(だい)</span></span>3<span class="yg">者<span class="yomi">(しゃ)</span></span>の<span class="yg">反応<span class="yomi">(はんのう)</span></span>がないと</div><div class="ko">놀라게 하는 제3자의 반응이 없으면</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">01:31</span></div><div class="ja"><span class="yg">謎<span class="yomi">(なぞ)</span></span>を<span class="yg">解い<span class="yomi">(とい)</span></span>ても<span class="yg">何やら<span class="yomi">(なにやら)</span></span><span class="yg">心許ない<span class="yomi">(こころもとない)</span></span>な。</div><div class="ko">수수께끼를 풀어도 아무래도 허락하지 마.</div></div>
 <div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">01:36</span></div><div class="ja">うん。ありがとう。</div><div class="ko">그래. 감사합니다.</div></div>
     </div>
   </section>
@@ -343,7 +348,7 @@ function setLoop(i){
   const b = $('btnLoop');
   if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
   else{
-    b.textContent = '루프 ON · ' + fmt(STUDY.lines[i].s); b.classList.add('on');
+    b.textContent = '루프 ON'; b.classList.add('on');
     rows[i].el.classList.add('looped');
     setRate(0.75, true);
   }

@@ -32,8 +32,12 @@
   /* ---------- 헤더 ---------- */
   header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
     padding:12px 20px;background:rgba(8,11,20,.78);
-    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
     border-bottom:1px solid var(--border)}
+  /* 주의: 모바일에서는 헤더에 backdrop-filter 금지 — fixed 자식(.ctrl)의 containing block이
+     헤더로 바뀌어 하단 바가 헤더 위로 붙는 버그가 난다 */
+  @media (min-width:861px){
+    header{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+  }
   header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
   .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
@@ -132,21 +136,22 @@
   .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
   body.noko .ko{display:none}
   .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+  .yg{white-space:nowrap}
 
   /* ---------- 모바일 ---------- */
   @media (max-width:860px){
     main{flex-direction:column;padding:14px 14px 104px;gap:14px}
     #left{position:static;width:100%;min-width:0}
     #right{width:100%;min-width:0;max-height:none}
-    header{padding:10px 14px}
+    header{padding:10px 14px;background:rgba(9,12,21,.97)}
     .vtitle{display:none}
-    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:center;
-      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:wrap;justify-content:center;
+      gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
       background:rgba(8,11,20,.9);
       backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
       border-top:1px solid var(--border)}
-    .seg button{padding:7px 11px}
-    .pill{padding:9px 14px}
+    .seg button{padding:6px 9px;font-size:12px}
+    .pill{padding:8px 12px;font-size:12px}
   }
 </style>
 </head>
@@ -184,33 +189,33 @@
   <section id="right">
     <div id="status">자막 목록</div>
     <div id="lines">
-<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:00</span></div><div class="ja">学校<span class="yomi">(がっこう)</span>か。いい思い出<span class="yomi">(おもいで)</span>ないわ。それや、お</div><div class="ko">학교? 좋은 추억이 없어. 그래,</div></div>
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:00</span></div><div class="ja"><span class="yg">学校<span class="yomi">(がっこう)</span></span>か。いい<span class="yg">思い出<span class="yomi">(おもいで)</span></span>ないわ。それや、お</div><div class="ko">학교? 좋은 추억이 없어. 그래,</div></div>
 <div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:04</span></div><div class="ja">さらぎ。</div><div class="ko">깨끗이.</div></div>
-<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:09</span></div><div class="ja">志<span class="yomi">(こころざし)</span>シバさん、なんで置い<span class="yomi">(おい)</span>てったの。</div><div class="ko">시시바씨, 어째서 두고 있었어.</div></div>
-<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:14</span></div><div class="ja">止まら<span class="yomi">(とまら)</span>ない。</div><div class="ko">멈추지 않는다.</div></div>
-<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:15</span></div><div class="ja">なんか青春<span class="yomi">(せいしゅん)</span>って感じ<span class="yomi">(かんじ)</span>だぜ。</div><div class="ko">왠지 청춘이라는 느낌이다.</div></div>
-<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:17</span></div><div class="ja">生き残れる<span class="yomi">(いきのこれる)</span>気<span class="yomi">(き)</span>がしない。</div><div class="ko">살아남을 것 같지 않다.</div></div>
-<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:19</span></div><div class="ja">俺<span class="yomi">(おれ)</span>も手伝う<span class="yomi">(てつだう)</span>。</div><div class="ko">나도 도울 것이다.</div></div>
-<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:20</span></div><div class="ja">データバンクを探す<span class="yomi">(さがす)</span>だなんて。昔<span class="yomi">(むかし)</span>[音楽<span class="yomi">(おんがく)</span>]</div><div class="ko">데이터 뱅크를 찾는다니. 옛날 [음악]</div></div>
-<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:23</span></div><div class="ja">はそんなおバカな3人<span class="yomi">(にん)</span>がいましたね。</div><div class="ko">그런 어리석은 세 사람이있었습니다.</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:09</span></div><div class="ja"><span class="yg">志<span class="yomi">(こころざし)</span></span>シバさん、なんで<span class="yg">置い<span class="yomi">(おい)</span></span>てったの。</div><div class="ko">시시바씨, 어째서 두고 있었어.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:14</span></div><div class="ja"><span class="yg">止まら<span class="yomi">(とまら)</span></span>ない。</div><div class="ko">멈추지 않는다.</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:15</span></div><div class="ja">なんか<span class="yg">青春<span class="yomi">(せいしゅん)</span></span>って<span class="yg">感じ<span class="yomi">(かんじ)</span></span>だぜ。</div><div class="ko">왠지 청춘이라는 느낌이다.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:17</span></div><div class="ja"><span class="yg">生き残れる<span class="yomi">(いきのこれる)</span></span><span class="yg">気<span class="yomi">(き)</span></span>がしない。</div><div class="ko">살아남을 것 같지 않다.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:19</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>も<span class="yg">手伝う<span class="yomi">(てつだう)</span></span>。</div><div class="ko">나도 도울 것이다.</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:20</span></div><div class="ja">データバンクを<span class="yg">探す<span class="yomi">(さがす)</span></span>だなんて。<span class="yg">昔<span class="yomi">(むかし)</span></span>[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]</div><div class="ko">데이터 뱅크를 찾는다니. 옛날 [음악]</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:23</span></div><div class="ja">はそんなおバカな3<span class="yg">人<span class="yomi">(にん)</span></span>がいましたね。</div><div class="ko">그런 어리석은 세 사람이있었습니다.</div></div>
 <div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:26</span></div><div class="ja">さあ、ワンタイム。</div><div class="ko">자, 한 번.</div></div>
-<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:27</span></div><div class="ja">お前<span class="yomi">(おまえ)</span>、なんか策<span class="yomi">(さく)</span>でもあんのかよ。俺<span class="yomi">(おれ)</span>、浮き<span class="yomi">(うき)</span></div><div class="ko">너, 왠지 책이라도 저런가. 나, 뜨다</div></div>
-<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:30</span></div><div class="ja">製造<span class="yomi">(せいぞう)</span>かな。エースださ。</div><div class="ko">제조일까. 에이스야.</div></div>
-<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:32</span></div><div class="ja">友達<span class="yomi">(ともだち)</span>作っ<span class="yomi">(つくっ)</span>て、うまい[音楽<span class="yomi">(おんがく)</span>]もんたくさん</div><div class="ko">친구 만들기, 잘 [음악] 몬 많이</div></div>
-<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:34</span></div><div class="ja">食べ<span class="yomi">(たべ)</span>て、もっと学校<span class="yomi">(がっこう)</span>を楽しむ<span class="yomi">(たのしむ)</span>。</div><div class="ko">먹고 더 학교를 즐긴다.</div></div>
-<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:39</span></div><div class="ja">ダメだよ。君<span class="yomi">(きみ)</span>は僕<span class="yomi">(ぼく)</span>のお人形<span class="yomi">(にんぎょう)</span>さんなん</div><div class="ko">안돼. 너는 내 인형이야.</div></div>
-<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:42</span></div><div class="ja">だから。[咳払い<span class="yomi">(せきばらい)</span>]</div><div class="ko">그래서. [기침]</div></div>
-<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:43</span></div><div class="ja">さあ、[音楽<span class="yomi">(おんがく)</span>]僕ら<span class="yomi">(ぼくら)</span>はどこへ行こ<span class="yomi">(いこ)</span>う。君<span class="yomi">(きみ)</span>と</div><div class="ko">자, [음악] 우리는 어디로 가자. 너와</div></div>
-<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:48</span></div><div class="ja">心<span class="yomi">(こころ)</span>の傷<span class="yomi">(きず)</span>。</div><div class="ko">마음의 상처.</div></div>
-<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:50</span></div><div class="ja">あいつは俺<span class="yomi">(おれ)</span>の母親<span class="yomi">(ははおや)</span>を殺し<span class="yomi">(ころし)</span>た男<span class="yomi">(おとこ)</span>だ。もうすぐ</div><div class="ko">그 녀석은 내 어머니를 죽인 남자다. 곧</div></div>
-<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">00:53</span></div><div class="ja">[音楽<span class="yomi">(おんがく)</span>]全て<span class="yomi">(すべて)</span>終わる<span class="yomi">(おわる)</span>か。</div><div class="ko">[음악] 모두 끝나는가?</div></div>
-<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">00:55</span></div><div class="ja">青春<span class="yomi">(せいしゅん)</span>を壊す<span class="yomi">(こわす)</span>な。</div><div class="ko">청춘을 깨지 마라.</div></div>
-<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">00:58</span></div><div class="ja">いい青春<span class="yomi">(せいしゅん)</span>映画<span class="yomi">(えいが)</span>が撮れ<span class="yomi">(とれ)</span>そうだ。</div><div class="ko">좋은 청춘 영화를 찍을 것 같다.</div></div>
-<div class="line" data-i="22"><div class="meta"><span class="num">23</span><span class="ts">01:01</span></div><div class="ja">知ら<span class="yomi">(しら)</span>なかったのか。赤<span class="yomi">(あか)</span>音<span class="yomi">(おん)</span>莉央<span class="yomi">(ひさし)</span>は。</div><div class="ko">몰랐던 것인가. 아카네 리오는.</div></div>
-<div class="line" data-i="23"><div class="meta"><span class="num">24</span><span class="ts">01:04</span></div><div class="ja">晃<span class="yomi">(あきら)</span>。</div><div class="ko">아키라.</div></div>
-<div class="line" data-i="24"><div class="meta"><span class="num">25</span><span class="ts">01:04</span></div><div class="ja">金<span class="yomi">(きむ)</span>ぐり。二度と<span class="yomi">(にどと)</span>映画<span class="yomi">(えいが)</span>を撮れ<span class="yomi">(とれ)</span>なくしてやる。</div><div class="ko">골드. 다시 영화를 찍을 수 없게 해준다.</div></div>
-<div class="line" data-i="25"><div class="meta"><span class="num">26</span><span class="ts">01:14</span></div><div class="ja">話し<span class="yomi">(はなし)</span>たいことがある。</div><div class="ko">말하고 싶은 일이 있다.</div></div>
-<div class="line" data-i="26"><div class="meta"><span class="num">27</span><span class="ts">01:16</span></div><div class="ja">聴い<span class="yomi">(きい)</span>て[音楽<span class="yomi">(おんがく)</span>]くれるか。</div><div class="ko">듣고 [음악] 줄까.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:27</span></div><div class="ja"><span class="yg">お前<span class="yomi">(おまえ)</span></span>、なんか<span class="yg">策<span class="yomi">(さく)</span></span>でもあんのかよ。<span class="yg">俺<span class="yomi">(おれ)</span></span>、<span class="yg">浮き<span class="yomi">(うき)</span></span></div><div class="ko">너, 왠지 책이라도 저런가. 나, 뜨다</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:30</span></div><div class="ja"><span class="yg">製造<span class="yomi">(せいぞう)</span></span>かな。エースださ。</div><div class="ko">제조일까. 에이스야.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:32</span></div><div class="ja"><span class="yg">友達<span class="yomi">(ともだち)</span></span><span class="yg">作っ<span class="yomi">(つくっ)</span></span>て、うまい[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]もんたくさん</div><div class="ko">친구 만들기, 잘 [음악] 몬 많이</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:34</span></div><div class="ja"><span class="yg">食べ<span class="yomi">(たべ)</span></span>て、もっと<span class="yg">学校<span class="yomi">(がっこう)</span></span>を<span class="yg">楽しむ<span class="yomi">(たのしむ)</span></span>。</div><div class="ko">먹고 더 학교를 즐긴다.</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:39</span></div><div class="ja">ダメだよ。<span class="yg">君<span class="yomi">(きみ)</span></span>は<span class="yg">僕<span class="yomi">(ぼく)</span></span>のお<span class="yg">人形<span class="yomi">(にんぎょう)</span></span>さんなん</div><div class="ko">안돼. 너는 내 인형이야.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:42</span></div><div class="ja">だから。[<span class="yg">咳払い<span class="yomi">(せきばらい)</span></span>]</div><div class="ko">그래서. [기침]</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:43</span></div><div class="ja">さあ、[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]<span class="yg">僕ら<span class="yomi">(ぼくら)</span></span>はどこへ<span class="yg">行こ<span class="yomi">(いこ)</span></span>う。<span class="yg">君<span class="yomi">(きみ)</span></span>と</div><div class="ko">자, [음악] 우리는 어디로 가자. 너와</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:48</span></div><div class="ja"><span class="yg">心<span class="yomi">(こころ)</span></span>の<span class="yg">傷<span class="yomi">(きず)</span></span>。</div><div class="ko">마음의 상처.</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:50</span></div><div class="ja">あいつは<span class="yg">俺<span class="yomi">(おれ)</span></span>の<span class="yg">母親<span class="yomi">(ははおや)</span></span>を<span class="yg">殺し<span class="yomi">(ころし)</span></span>た<span class="yg">男<span class="yomi">(おとこ)</span></span>だ。もうすぐ</div><div class="ko">그 녀석은 내 어머니를 죽인 남자다. 곧</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">00:53</span></div><div class="ja">[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]<span class="yg">全て<span class="yomi">(すべて)</span></span><span class="yg">終わる<span class="yomi">(おわる)</span></span>か。</div><div class="ko">[음악] 모두 끝나는가?</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">00:55</span></div><div class="ja"><span class="yg">青春<span class="yomi">(せいしゅん)</span></span>を<span class="yg">壊す<span class="yomi">(こわす)</span></span>な。</div><div class="ko">청춘을 깨지 마라.</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">00:58</span></div><div class="ja">いい<span class="yg">青春<span class="yomi">(せいしゅん)</span></span><span class="yg">映画<span class="yomi">(えいが)</span></span>が<span class="yg">撮れ<span class="yomi">(とれ)</span></span>そうだ。</div><div class="ko">좋은 청춘 영화를 찍을 것 같다.</div></div>
+<div class="line" data-i="22"><div class="meta"><span class="num">23</span><span class="ts">01:01</span></div><div class="ja"><span class="yg">知ら<span class="yomi">(しら)</span></span>なかったのか。<span class="yg">赤<span class="yomi">(あか)</span></span><span class="yg">音<span class="yomi">(おん)</span></span>莉<span class="yg">央<span class="yomi">(ひさし)</span></span>は。</div><div class="ko">몰랐던 것인가. 아카네 리오는.</div></div>
+<div class="line" data-i="23"><div class="meta"><span class="num">24</span><span class="ts">01:04</span></div><div class="ja"><span class="yg">晃<span class="yomi">(あきら)</span></span>。</div><div class="ko">아키라.</div></div>
+<div class="line" data-i="24"><div class="meta"><span class="num">25</span><span class="ts">01:04</span></div><div class="ja"><span class="yg">金<span class="yomi">(きむ)</span></span>ぐり。<span class="yg">二度と<span class="yomi">(にどと)</span></span><span class="yg">映画<span class="yomi">(えいが)</span></span>を<span class="yg">撮れ<span class="yomi">(とれ)</span></span>なくしてやる。</div><div class="ko">골드. 다시 영화를 찍을 수 없게 해준다.</div></div>
+<div class="line" data-i="25"><div class="meta"><span class="num">26</span><span class="ts">01:14</span></div><div class="ja"><span class="yg">話し<span class="yomi">(はなし)</span></span>たいことがある。</div><div class="ko">말하고 싶은 일이 있다.</div></div>
+<div class="line" data-i="26"><div class="meta"><span class="num">27</span><span class="ts">01:16</span></div><div class="ja"><span class="yg">聴い<span class="yomi">(きい)</span></span>て[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]くれるか。</div><div class="ko">듣고 [음악] 줄까.</div></div>
     </div>
   </section>
 </main>
@@ -352,7 +357,7 @@ function setLoop(i){
   const b = $('btnLoop');
   if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
   else{
-    b.textContent = '루프 ON · ' + fmt(STUDY.lines[i].s); b.classList.add('on');
+    b.textContent = '루프 ON'; b.classList.add('on');
     rows[i].el.classList.add('looped');
     setRate(0.75, true);
   }

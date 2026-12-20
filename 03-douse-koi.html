@@ -32,8 +32,12 @@
   /* ---------- 헤더 ---------- */
   header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
     padding:12px 20px;background:rgba(8,11,20,.78);
-    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
     border-bottom:1px solid var(--border)}
+  /* 주의: 모바일에서는 헤더에 backdrop-filter 금지 — fixed 자식(.ctrl)의 containing block이
+     헤더로 바뀌어 하단 바가 헤더 위로 붙는 버그가 난다 */
+  @media (min-width:861px){
+    header{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+  }
   header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
   .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
@@ -132,21 +136,22 @@
   .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
   body.noko .ko{display:none}
   .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+  .yg{white-space:nowrap}
 
   /* ---------- 모바일 ---------- */
   @media (max-width:860px){
     main{flex-direction:column;padding:14px 14px 104px;gap:14px}
     #left{position:static;width:100%;min-width:0}
     #right{width:100%;min-width:0;max-height:none}
-    header{padding:10px 14px}
+    header{padding:10px 14px;background:rgba(9,12,21,.97)}
     .vtitle{display:none}
-    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:center;
-      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:wrap;justify-content:center;
+      gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
       background:rgba(8,11,20,.9);
       backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
       border-top:1px solid var(--border)}
-    .seg button{padding:7px 11px}
-    .pill{padding:9px 14px}
+    .seg button{padding:6px 9px;font-size:12px}
+    .pill{padding:8px 12px;font-size:12px}
   }
 </style>
 </head>
@@ -184,28 +189,28 @@
   <section id="right">
     <div id="status">자막 목록</div>
     <div id="lines">
-<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:06</span></div><div class="ja">みずほは思っ<span class="yomi">(おもっ)</span>たことないの?俺<span class="yomi">(おれ)</span>を男<span class="yomi">(おとこ)</span>だって。</div><div class="ko">미즈호는 생각한 적 없어? 나를 남자라고.</div></div>
-<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:13</span></div><div class="ja">私<span class="yomi">(わたし)</span>より小さく<span class="yomi">(ちいさく)</span>て</div><div class="ko">나보다 작고</div></div>
-<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:15</span></div><div class="ja">みずほの彼氏<span class="yomi">(かれし)</span>になれますように。</div><div class="ko">미즈호의 남자 친구가 될 수 있도록.</div></div>
-<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:18</span></div><div class="ja">弱かっ<span class="yomi">(よわかっ)</span>たくせに。</div><div class="ko">약했던 주제에.</div></div>
-<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:20</span></div><div class="ja">俺<span class="yomi">(おれ)</span>はもうお前<span class="yomi">(おまえ)</span>と恋愛<span class="yomi">(れんあい)</span>する準備<span class="yomi">(じゅんび)</span>できてるから行こ<span class="yomi">(いこ)</span>う。</div><div class="ko">나는 이미 너와 연애할 준비가 되어 있으니까 가자.</div></div>
-<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:26</span></div><div class="ja">ずっと2人<span class="yomi">(にん)</span>で。</div><div class="ko">계속 둘이서.</div></div>
-<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:28</span></div><div class="ja">このままがいいな。[拍手<span class="yomi">(はくしゅ)</span>]</div><div class="ko">이대로가 좋다. [박수]</div></div>
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:06</span></div><div class="ja">みずほは<span class="yg">思っ<span class="yomi">(おもっ)</span></span>たことないの?<span class="yg">俺<span class="yomi">(おれ)</span></span>を<span class="yg">男<span class="yomi">(おとこ)</span></span>だって。</div><div class="ko">미즈호는 생각한 적 없어? 나를 남자라고.</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:13</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>より<span class="yg">小さく<span class="yomi">(ちいさく)</span></span>て</div><div class="ko">나보다 작고</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:15</span></div><div class="ja">みずほの<span class="yg">彼氏<span class="yomi">(かれし)</span></span>になれますように。</div><div class="ko">미즈호의 남자 친구가 될 수 있도록.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:18</span></div><div class="ja"><span class="yg">弱かっ<span class="yomi">(よわかっ)</span></span>たくせに。</div><div class="ko">약했던 주제에.</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:20</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>はもう<span class="yg">お前<span class="yomi">(おまえ)</span></span>と<span class="yg">恋愛<span class="yomi">(れんあい)</span></span>する<span class="yg">準備<span class="yomi">(じゅんび)</span></span>できてるから<span class="yg">行こ<span class="yomi">(いこ)</span></span>う。</div><div class="ko">나는 이미 너와 연애할 준비가 되어 있으니까 가자.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:26</span></div><div class="ja">ずっと2<span class="yg">人<span class="yomi">(にん)</span></span>で。</div><div class="ko">계속 둘이서.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:28</span></div><div class="ja">このままがいいな。[<span class="yg">拍手<span class="yomi">(はくしゅ)</span></span>]</div><div class="ko">이대로가 좋다. [박수]</div></div>
 <div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:30</span></div><div class="ja">あほ</div><div class="ko">아호</div></div>
-<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:31</span></div><div class="ja">子供<span class="yomi">(こども)</span>の頃<span class="yomi">(ころ)</span>の私<span class="yomi">(わたし)</span>たちみたいに</div><div class="ko">어린 시절의 우리처럼</div></div>
-<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:34</span></div><div class="ja">それぞれ進路<span class="yomi">(しんろ)</span>があって大人<span class="yomi">(おとな)</span>になるのにこのままでなんていられない。</div><div class="ko">각각 진로가 있어 어른이 되는데 이대로 따질 수 없다.</div></div>
-<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:38</span></div><div class="ja">自分<span class="yomi">(じぶん)</span>の心<span class="yomi">(こころ)</span>の声<span class="yomi">(こえ)</span>をちゃんと聞い<span class="yomi">(きい)</span>てやれ。</div><div class="ko">자신의 마음의 목소리를 제대로 들으라.</div></div>
-<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:42</span></div><div class="ja">そうやって前<span class="yomi">(まえ)</span>に進む<span class="yomi">(すすむ)</span>んだ。</div><div class="ko">그렇게 해서 앞으로 나아간다.</div></div>
-<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:43</span></div><div class="ja">後悔<span class="yomi">(こうかい)</span>するよ。</div><div class="ko">후회할게.</div></div>
-<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:44</span></div><div class="ja">後悔<span class="yomi">(こうかい)</span>しません。だって片思い<span class="yomi">(かたおもい)</span>には慣れっこ<span class="yomi">(なれっこ)</span>なんだ。</div><div class="ko">후회하지 않습니다. 왜냐하면 짝사랑에는 익숙해지다.</div></div>
-<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:48</span></div><div class="ja">大人<span class="yomi">(おとな)</span>になった時<span class="yomi">(とき)</span>どんな未来<span class="yomi">(みらい)</span>になっていても</div><div class="ko">어른이 되었을 때 어떤 미래가 되어도</div></div>
-<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:51</span></div><div class="ja">気づき<span class="yomi">(きづき)</span>と水<span class="yomi">(みず)</span>ほの初めて<span class="yomi">(はじめて)</span>で</div><div class="ko">눈치채고 미즈호의 처음으로</div></div>
-<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:53</span></div><div class="ja">花火<span class="yomi">(はなび)</span>が見<span class="yomi">(み)</span>たかったのに</div><div class="ko">불꽃놀이를 보고 싶었는데</div></div>
-<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:54</span></div><div class="ja">最後<span class="yomi">(さいご)</span>の彼氏<span class="yomi">(かれし)</span>になるって大切<span class="yomi">(たいせつ)</span>な人<span class="yomi">(ひと)</span>を守れる<span class="yomi">(まもれる)</span>大人<span class="yomi">(おとな)</span>になりたい。</div><div class="ko">마지막 남자친구가 되어서 소중한 사람을 지킬 수 있는 어른이 되고 싶다.</div></div>
-<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:58</span></div><div class="ja">一生<span class="yomi">(いっしょう)</span>味方<span class="yomi">(みかた)</span>だからな。20</div><div class="ko">평생 아군이니까. 20</div></div>
-<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">01:02</span></div><div class="ja">年<span class="yomi">(とし)</span>先<span class="yomi">(さき)</span>も大丈夫<span class="yomi">(だいじょうぶ)</span>。</div><div class="ko">노인도 괜찮습니다.</div></div>
-<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">01:04</span></div><div class="ja">ずっと気づき<span class="yomi">(きづき)</span>に</div><div class="ko">계속 눈치채고</div></div>
-<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">01:05</span></div><div class="ja">俺<span class="yomi">(おれ)</span>がついてるから。</div><div class="ko">내가 붙어 있으니까.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:31</span></div><div class="ja"><span class="yg">子供<span class="yomi">(こども)</span></span>の<span class="yg">頃<span class="yomi">(ころ)</span></span>の<span class="yg">私<span class="yomi">(わたし)</span></span>たちみたいに</div><div class="ko">어린 시절의 우리처럼</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:34</span></div><div class="ja">それぞれ<span class="yg">進路<span class="yomi">(しんろ)</span></span>があって<span class="yg">大人<span class="yomi">(おとな)</span></span>になるのにこのままでなんていられない。</div><div class="ko">각각 진로가 있어 어른이 되는데 이대로 따질 수 없다.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:38</span></div><div class="ja"><span class="yg">自分<span class="yomi">(じぶん)</span></span>の<span class="yg">心<span class="yomi">(こころ)</span></span>の<span class="yg">声<span class="yomi">(こえ)</span></span>をちゃんと<span class="yg">聞い<span class="yomi">(きい)</span></span>てやれ。</div><div class="ko">자신의 마음의 목소리를 제대로 들으라.</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:42</span></div><div class="ja">そうやって<span class="yg">前<span class="yomi">(まえ)</span></span>に<span class="yg">進む<span class="yomi">(すすむ)</span></span>んだ。</div><div class="ko">그렇게 해서 앞으로 나아간다.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:43</span></div><div class="ja"><span class="yg">後悔<span class="yomi">(こうかい)</span></span>するよ。</div><div class="ko">후회할게.</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:44</span></div><div class="ja"><span class="yg">後悔<span class="yomi">(こうかい)</span></span>しません。だって<span class="yg">片思い<span class="yomi">(かたおもい)</span></span>には<span class="yg">慣れっこ<span class="yomi">(なれっこ)</span></span>なんだ。</div><div class="ko">후회하지 않습니다. 왜냐하면 짝사랑에는 익숙해지다.</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:48</span></div><div class="ja"><span class="yg">大人<span class="yomi">(おとな)</span></span>になった<span class="yg">時<span class="yomi">(とき)</span></span>どんな<span class="yg">未来<span class="yomi">(みらい)</span></span>になっていても</div><div class="ko">어른이 되었을 때 어떤 미래가 되어도</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:51</span></div><div class="ja"><span class="yg">気づき<span class="yomi">(きづき)</span></span>と<span class="yg">水<span class="yomi">(みず)</span></span>ほの<span class="yg">初めて<span class="yomi">(はじめて)</span></span>で</div><div class="ko">눈치채고 미즈호의 처음으로</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:53</span></div><div class="ja"><span class="yg">花火<span class="yomi">(はなび)</span></span>が<span class="yg">見<span class="yomi">(み)</span></span>たかったのに</div><div class="ko">불꽃놀이를 보고 싶었는데</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:54</span></div><div class="ja"><span class="yg">最後<span class="yomi">(さいご)</span></span>の<span class="yg">彼氏<span class="yomi">(かれし)</span></span>になるって<span class="yg">大切<span class="yomi">(たいせつ)</span></span>な<span class="yg">人<span class="yomi">(ひと)</span></span>を<span class="yg">守れる<span class="yomi">(まもれる)</span></span><span class="yg">大人<span class="yomi">(おとな)</span></span>になりたい。</div><div class="ko">마지막 남자친구가 되어서 소중한 사람을 지킬 수 있는 어른이 되고 싶다.</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:58</span></div><div class="ja"><span class="yg">一生<span class="yomi">(いっしょう)</span></span><span class="yg">味方<span class="yomi">(みかた)</span></span>だからな。20</div><div class="ko">평생 아군이니까. 20</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">01:02</span></div><div class="ja"><span class="yg">年<span class="yomi">(とし)</span></span><span class="yg">先<span class="yomi">(さき)</span></span>も<span class="yg">大丈夫<span class="yomi">(だいじょうぶ)</span></span>。</div><div class="ko">노인도 괜찮습니다.</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">01:04</span></div><div class="ja">ずっと<span class="yg">気づき<span class="yomi">(きづき)</span></span>に</div><div class="ko">계속 눈치채고</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">01:05</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>がついてるから。</div><div class="ko">내가 붙어 있으니까.</div></div>
 <div class="line" data-i="22"><div class="meta"><span class="num">23</span><span class="ts">01:06</span></div><div class="ja">そばにいてほしいの。</div><div class="ko">옆에 있으면 좋겠어.</div></div>
     </div>
   </section>
@@ -348,7 +353,7 @@ function setLoop(i){
   const b = $('btnLoop');
   if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
   else{
-    b.textContent = '루프 ON · ' + fmt(STUDY.lines[i].s); b.classList.add('on');
+    b.textContent = '루프 ON'; b.classList.add('on');
     rows[i].el.classList.add('looped');
     setRate(0.75, true);
   }

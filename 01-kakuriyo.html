@@ -32,8 +32,12 @@
   /* ---------- 헤더 ---------- */
   header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
     padding:12px 20px;background:rgba(8,11,20,.78);
-    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
     border-bottom:1px solid var(--border)}
+  /* 주의: 모바일에서는 헤더에 backdrop-filter 금지 — fixed 자식(.ctrl)의 containing block이
+     헤더로 바뀌어 하단 바가 헤더 위로 붙는 버그가 난다 */
+  @media (min-width:861px){
+    header{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+  }
   header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
     background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
   .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
@@ -132,21 +136,22 @@
   .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
   body.noko .ko{display:none}
   .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+  .yg{white-space:nowrap}
 
   /* ---------- 모바일 ---------- */
   @media (max-width:860px){
     main{flex-direction:column;padding:14px 14px 104px;gap:14px}
     #left{position:static;width:100%;min-width:0}
     #right{width:100%;min-width:0;max-height:none}
-    header{padding:10px 14px}
+    header{padding:10px 14px;background:rgba(9,12,21,.97)}
     .vtitle{display:none}
-    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:center;
-      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:wrap;justify-content:center;
+      gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
       background:rgba(8,11,20,.9);
       backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
       border-top:1px solid var(--border)}
-    .seg button{padding:7px 11px}
-    .pill{padding:9px 14px}
+    .seg button{padding:6px 9px;font-size:12px}
+    .pill{padding:8px 12px;font-size:12px}
   }
 </style>
 </head>
@@ -184,28 +189,28 @@
   <section id="right">
     <div id="status">자막 목록</div>
     <div id="lines">
-<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:04</span></div><div class="ja">その鬼<span class="yomi">(おに)</span>と初めて<span class="yomi">(はじめて)</span>会っ<span class="yomi">(あっ)</span>たのは、満開<span class="yomi">(まんかい)</span>の桜<span class="yomi">(さくら)</span>の木<span class="yomi">(き)</span>の下<span class="yomi">(した)</span>だった。</div><div class="ko">그 귀신과 처음 만난 것은 만개한 벚꽃나무 아래였다.</div></div>
-<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:13</span></div><div class="ja">私<span class="yomi">(わたし)</span>を隠<span class="yomi">(こも)</span>世<span class="yomi">(よ)</span>の宿<span class="yomi">(やど)</span>、天神<span class="yomi">(てんじん)</span>屋<span class="yomi">(や)</span>へとさらい……</div><div class="ko">나를 은세의 숙소, 텐진야에 빠뜨려…</div></div>
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:04</span></div><div class="ja">その<span class="yg">鬼<span class="yomi">(おに)</span></span>と<span class="yg">初めて<span class="yomi">(はじめて)</span></span><span class="yg">会っ<span class="yomi">(あっ)</span></span>たのは、<span class="yg">満開<span class="yomi">(まんかい)</span></span>の<span class="yg">桜<span class="yomi">(さくら)</span></span>の<span class="yg">木<span class="yomi">(き)</span></span>の<span class="yg">下<span class="yomi">(した)</span></span>だった。</div><div class="ko">그 귀신과 처음 만난 것은 만개한 벚꽃나무 아래였다.</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:13</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>を<span class="yg">隠<span class="yomi">(こも)</span></span><span class="yg">世<span class="yomi">(よ)</span></span>の<span class="yg">宿<span class="yomi">(やど)</span></span>、<span class="yg">天神<span class="yomi">(てんじん)</span></span><span class="yg">屋<span class="yomi">(や)</span></span>へとさらい……</div><div class="ko">나를 은세의 숙소, 텐진야에 빠뜨려…</div></div>
 <div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:17</span></div><div class="ja">あろうことか</div><div class="ko">무엇인가?</div></div>
-<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:18</span></div><div class="ja">祖父<span class="yomi">(そふ)</span>の借金<span class="yomi">(しゃっきん)</span>のかたとして、私<span class="yomi">(わたし)</span>を花嫁<span class="yomi">(はなよめ)</span>にすると言っ<span class="yomi">(いっ)</span>た</div><div class="ko">할아버지의 빚으로 날 신부로 했다고</div></div>
-<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:25</span></div><div class="ja">結婚<span class="yomi">(けっこん)</span>なんていやよ！</div><div class="ko">결혼은 아니야!</div></div>
-<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:27</span></div><div class="ja">おじいちゃんの借金<span class="yomi">(しゃっきん)</span>、私<span class="yomi">(わたし)</span>が働い<span class="yomi">(はたらい)</span>て返す<span class="yomi">(かえす)</span>わ！</div><div class="ko">할아버지의 빚, 내가 일하고 돌아올거야!</div></div>
-<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:30</span></div><div class="ja">《その運命<span class="yomi">(うんめい)</span>に、自ら<span class="yomi">(みずから)</span>の意思<span class="yomi">(いし)</span>で抗う<span class="yomi">(あらがう)</span>。》</div><div class="ko">《그 운명에 스스로의 의사로 저항한다. &gt;&gt;</div></div>
-<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:33</span></div><div class="ja">こうして食事<span class="yomi">(しょくじ)</span>処<span class="yomi">(しょ)</span>「夕<span class="yomi">(ゆう)</span>がお」を開き<span class="yomi">(ひらき)</span></div><div class="ko">따라서 식당 "석양"을 엽니 다.</div></div>
-<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:38</span></div><div class="ja">隠<span class="yomi">(こも)</span>世<span class="yomi">(よ)</span>での暮らし<span class="yomi">(くらし)</span>が始まっ<span class="yomi">(はじまっ)</span>て――</div><div class="ko">은세에서의 생활이 시작되어――</div></div>
-<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:42</span></div><div class="ja">いろいろな事<span class="yomi">(こと)</span>があったけど</div><div class="ko">여러 가지 일이 있었지만</div></div>
-<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:45</span></div><div class="ja">料理<span class="yomi">(りょうり)</span>に込め<span class="yomi">(こめ)</span>た想い<span class="yomi">(おもい)</span>が</div><div class="ko">요리에 담은 마음이</div></div>
-<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:47</span></div><div class="ja">私<span class="yomi">(わたし)</span>とあやかしたちを繋ぎ<span class="yomi">(つなぎ)</span>合わせ<span class="yomi">(あわせ)</span>てくれました</div><div class="ko">나와 아야카시를 함께 줬다.</div></div>
-<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:50</span></div><div class="ja">《――働い<span class="yomi">(はたらい)</span>て、返す<span class="yomi">(かえす)</span>。あの日<span class="yomi">(ひ)</span>交わし<span class="yomi">(かわし)</span>た“約束<span class="yomi">(やくそく)</span>”は、やがてかけがえのない“居場所<span class="yomi">(いばしょ)</span>”へ》</div><div class="ko">《――일하고, 돌려준다. 그 날 교제한 “약속”은, 결국 바꿀 수 없는 “거처”에 &gt;&gt;</div></div>
-<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:55</span></div><div class="ja">あれから季節<span class="yomi">(きせつ)</span>は移ろい<span class="yomi">(うつろい)</span>いまでは</div><div class="ko">그때부터 계절은 옮겨도 좋을 때까지</div></div>
-<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">01:00</span></div><div class="ja">私<span class="yomi">(わたし)</span>を支え<span class="yomi">(ささえ)</span>てくれる仲間<span class="yomi">(なかま)</span>もいます</div><div class="ko">나를 지원하는 친구도 있습니다.</div></div>
-<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">01:03</span></div><div class="ja">葵<span class="yomi">(あおい)</span>さん！葵<span class="yomi">(あおい)</span>～！葵<span class="yomi">(あおい)</span>ちゃん！</div><div class="ko">아오이 씨! 아오이~! 아오이 찬!</div></div>
-<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">01:05</span></div><div class="ja">葵<span class="yomi">(あおい)</span>しゃ～ん葵<span class="yomi">(あおい)</span>さま！</div><div class="ko">아오이샤~응 아오이님!</div></div>
-<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">01:10</span></div><div class="ja">私<span class="yomi">(わたし)</span>にとって、ここは大切<span class="yomi">(たいせつ)</span>な居場所<span class="yomi">(いばしょ)</span></div><div class="ko">나를 위해, 여기는 소중한 장소</div></div>
-<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">01:16</span></div><div class="ja">お帰り<span class="yomi">(かえり)</span>、葵<span class="yomi">(あおい)</span>ただいま！</div><div class="ko">귀가, 아오이 지금!</div></div>
-<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">01:23</span></div><div class="ja">「かくりよの宿<span class="yomi">(やど)</span>飯<span class="yomi">(めし)</span> 弐」</div><div class="ko">「카쿠리요노 여관 弐」</div></div>
-<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">01:25</span></div><div class="ja">2025年<span class="yomi">(ねん)</span>10月<span class="yomi">(つき)</span>、放送<span class="yomi">(ほうそう)</span>開始<span class="yomi">(かいし)</span>！</div><div class="ko">2025년 10월 방송 개시!</div></div>
-<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">01:29</span></div><div class="ja">さぁ、おもてなしの時間<span class="yomi">(じかん)</span>よ！</div><div class="ko">자, 환대 시간이야!</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:18</span></div><div class="ja"><span class="yg">祖父<span class="yomi">(そふ)</span></span>の<span class="yg">借金<span class="yomi">(しゃっきん)</span></span>のかたとして、<span class="yg">私<span class="yomi">(わたし)</span></span>を<span class="yg">花嫁<span class="yomi">(はなよめ)</span></span>にすると<span class="yg">言っ<span class="yomi">(いっ)</span></span>た</div><div class="ko">할아버지의 빚으로 날 신부로 했다고</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:25</span></div><div class="ja"><span class="yg">結婚<span class="yomi">(けっこん)</span></span>なんていやよ！</div><div class="ko">결혼은 아니야!</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:27</span></div><div class="ja">おじいちゃんの<span class="yg">借金<span class="yomi">(しゃっきん)</span></span>、<span class="yg">私<span class="yomi">(わたし)</span></span>が<span class="yg">働い<span class="yomi">(はたらい)</span></span>て<span class="yg">返す<span class="yomi">(かえす)</span></span>わ！</div><div class="ko">할아버지의 빚, 내가 일하고 돌아올거야!</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:30</span></div><div class="ja">《その<span class="yg">運命<span class="yomi">(うんめい)</span></span>に、<span class="yg">自ら<span class="yomi">(みずから)</span></span>の<span class="yg">意思<span class="yomi">(いし)</span></span>で<span class="yg">抗う<span class="yomi">(あらがう)</span></span>。》</div><div class="ko">《그 운명에 스스로의 의사로 저항한다. &gt;&gt;</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:33</span></div><div class="ja">こうして<span class="yg">食事<span class="yomi">(しょくじ)</span></span><span class="yg">処<span class="yomi">(しょ)</span></span>「<span class="yg">夕<span class="yomi">(ゆう)</span></span>がお」を<span class="yg">開き<span class="yomi">(ひらき)</span></span></div><div class="ko">따라서 식당 "석양"을 엽니 다.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:38</span></div><div class="ja"><span class="yg">隠<span class="yomi">(こも)</span></span><span class="yg">世<span class="yomi">(よ)</span></span>での<span class="yg">暮らし<span class="yomi">(くらし)</span></span>が<span class="yg">始まっ<span class="yomi">(はじまっ)</span></span>て――</div><div class="ko">은세에서의 생활이 시작되어――</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:42</span></div><div class="ja">いろいろな<span class="yg">事<span class="yomi">(こと)</span></span>があったけど</div><div class="ko">여러 가지 일이 있었지만</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:45</span></div><div class="ja"><span class="yg">料理<span class="yomi">(りょうり)</span></span>に<span class="yg">込め<span class="yomi">(こめ)</span></span>た<span class="yg">想い<span class="yomi">(おもい)</span></span>が</div><div class="ko">요리에 담은 마음이</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:47</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>とあやかしたちを<span class="yg">繋ぎ<span class="yomi">(つなぎ)</span></span><span class="yg">合わせ<span class="yomi">(あわせ)</span></span>てくれました</div><div class="ko">나와 아야카시를 함께 줬다.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:50</span></div><div class="ja">《――<span class="yg">働い<span class="yomi">(はたらい)</span></span>て、<span class="yg">返す<span class="yomi">(かえす)</span></span>。あの<span class="yg">日<span class="yomi">(ひ)</span></span><span class="yg">交わし<span class="yomi">(かわし)</span></span>た“<span class="yg">約束<span class="yomi">(やくそく)</span></span>”は、やがてかけがえのない“<span class="yg">居場所<span class="yomi">(いばしょ)</span></span>”へ》</div><div class="ko">《――일하고, 돌려준다. 그 날 교제한 “약속”은, 결국 바꿀 수 없는 “거처”에 &gt;&gt;</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:55</span></div><div class="ja">あれから<span class="yg">季節<span class="yomi">(きせつ)</span></span>は<span class="yg">移ろい<span class="yomi">(うつろい)</span></span>いまでは</div><div class="ko">그때부터 계절은 옮겨도 좋을 때까지</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">01:00</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>を<span class="yg">支え<span class="yomi">(ささえ)</span></span>てくれる<span class="yg">仲間<span class="yomi">(なかま)</span></span>もいます</div><div class="ko">나를 지원하는 친구도 있습니다.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">01:03</span></div><div class="ja"><span class="yg">葵<span class="yomi">(あおい)</span></span>さん！<span class="yg">葵<span class="yomi">(あおい)</span></span>～！<span class="yg">葵<span class="yomi">(あおい)</span></span>ちゃん！</div><div class="ko">아오이 씨! 아오이~! 아오이 찬!</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">01:05</span></div><div class="ja"><span class="yg">葵<span class="yomi">(あおい)</span></span>しゃ～ん<span class="yg">葵<span class="yomi">(あおい)</span></span>さま！</div><div class="ko">아오이샤~응 아오이님!</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">01:10</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>にとって、ここは<span class="yg">大切<span class="yomi">(たいせつ)</span></span>な<span class="yg">居場所<span class="yomi">(いばしょ)</span></span></div><div class="ko">나를 위해, 여기는 소중한 장소</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">01:16</span></div><div class="ja">お<span class="yg">帰り<span class="yomi">(かえり)</span></span>、<span class="yg">葵<span class="yomi">(あおい)</span></span>ただいま！</div><div class="ko">귀가, 아오이 지금!</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">01:23</span></div><div class="ja">「かくりよの<span class="yg">宿<span class="yomi">(やど)</span></span><span class="yg">飯<span class="yomi">(めし)</span></span> 弐」</div><div class="ko">「카쿠리요노 여관 弐」</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">01:25</span></div><div class="ja">2025<span class="yg">年<span class="yomi">(ねん)</span></span>10<span class="yg">月<span class="yomi">(つき)</span></span>、<span class="yg">放送<span class="yomi">(ほうそう)</span></span><span class="yg">開始<span class="yomi">(かいし)</span></span>！</div><div class="ko">2025년 10월 방송 개시!</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">01:29</span></div><div class="ja">さぁ、おもてなしの<span class="yg">時間<span class="yomi">(じかん)</span></span>よ！</div><div class="ko">자, 환대 시간이야!</div></div>
     </div>
   </section>
 </main>
@@ -347,7 +352,7 @@ function setLoop(i){
   const b = $('btnLoop');
   if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
   else{
-    b.textContent = '루프 ON · ' + fmt(STUDY.lines[i].s); b.classList.add('on');
+    b.textContent = '루프 ON'; b.classList.add('on');
     rows[i].el.classList.add('looped');
     setRate(0.75, true);
   }
