@@ -14,6 +14,9 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
   header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
     padding:12px 18px;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid #262d3a}
+  .backlink{color:var(--tx);text-decoration:none;font-size:13px;white-space:nowrap;
+    padding:7px 12px;border:1px solid #313a4d;border-radius:9px;background:var(--card)}
+  .backlink:hover{background:var(--card2);border-color:var(--acc)}
   .logo{font-weight:800;font-size:17px;white-space:nowrap}
   .logo small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
   .vtitle{flex:1;min-width:180px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -58,6 +61,7 @@
 </head>
 <body>
 <header>
+  <a class="backlink" href="index.html">← 목록</a>
   <div class="logo">🎌 닛폰 쉐도잉<small>한자+히라가나+한국어 병행</small></div>
   <div class="vtitle" id="vtitle"></div>
   <div class="ctrl">
