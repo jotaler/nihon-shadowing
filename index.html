@@ -39,19 +39,21 @@
   document.getElementById('date').textContent =
     kst.getUTCFullYear() + '년 ' + (kst.getUTCMonth()+1) + '월 ' + kst.getUTCDate() + '일 · 오늘의 학습';
   var day = Math.floor(kst.getTime() / 86400000); // KST 일 단위 회전
+  var isList = /[?&]list/.test(location.search); // ?list면 자동 이동 없이 목록만
   fetch('manifest.json?_=' + Date.now())
     .then(function(r){ return r.json(); })
     .then(function(m){
       var pages = m.pages || [];
       if (!pages.length) throw new Error('empty pool');
       var idx = ((day % pages.length) + pages.length) % pages.length;
-      document.getElementById('msg').innerHTML =
-        '▶ 오늘의 영상: <b>' + pages[idx].title + '</b><br>여는 중…';
+      document.getElementById('msg').innerHTML = isList
+        ? '전체 레슨 <b>' + pages.length + '</b>개 — 원하는 걸 선택하세요 (오늘은 ▶)'
+        : '▶ 오늘의 영상: <b>' + pages[idx].title + '</b><br>여는 중…';
       document.getElementById('list').innerHTML = pages.map(function(p, i){
         return '<a href="' + p.file + '"' + (i === idx ? ' class="today"' : '') + '>' +
           (i === idx ? '▶ ' : '') + p.title + '</a>';
       }).join('');
-      setTimeout(function(){ location.replace(pages[idx].file); }, 900);
+      if (!isList) setTimeout(function(){ location.replace(pages[idx].file); }, 900);
     })
     .catch(function(){
       document.getElementById('msg').textContent = '⚠️ 목록을 불러오지 못했어요. 새로고침해주세요.';
