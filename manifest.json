@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "pages": [
   {
    "file": "01-kakuriyo.html",
@@ -13,7 +13,7 @@
   },
   {
    "file": "03-douse-koi.html",
-   "title": "「도세코이」2기 티저 PV",
+   "title": "2026年1月から放送開始予定",
    "vid": "YmP3yzXe6ZM"
   },
   {
@@ -30,6 +30,11 @@
    "file": "06-dandadan.html",
    "title": "단다단 2기 PV",
    "vid": "t-ifCiMRt6Y"
+  },
+  {
+   "file": "07-sakamoto-s2-pv2.html",
+   "title": "사카모토 데이즈 2기 메인 PV 2탄",
+   "vid": "mBHmbRKY7LE"
   }
  ]
 }
