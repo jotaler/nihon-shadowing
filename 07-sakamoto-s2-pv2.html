@@ -2,155 +2,267 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>TVアニメ『SAKAMOTO DAYS』第2期 メインPV第2弾｜Season 2 Main Trailer 2｜2027.01.18 ON AIR · 닛폰 쉐도잉</title>
 <style>
   :root{
-    --bg:#0e1116; --panel:#161a22; --card:#1d2330; --card2:#232b3b;
-    --tx:#e9ecf3; --mut:#8b93a7; --acc:#8b7cff; --acc2:#39d0d8;
+    --bg0:#070a13; --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.09);
+    --panel:rgba(16,21,35,.72); --solid:#111726;
+    --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.18);
+    --tx:#eef1f8; --mut:#9aa3b8; --dim:#646d82;
+    --acc:#818cf8; --acc2:#22d3ee; --yomi:#7dd3fc;
+    --grad:linear-gradient(120deg,#818cf8 0%,#22d3ee 100%);
+    --grad-soft:linear-gradient(120deg,rgba(129,140,248,.14),rgba(34,211,238,.08));
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-  header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-    padding:12px 18px;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid #262d3a}
-  .backlink{color:var(--tx);text-decoration:none;font-size:13px;white-space:nowrap;
-    padding:7px 12px;border:1px solid #313a4d;border-radius:9px;background:var(--card)}
-  .backlink:hover{background:var(--card2);border-color:var(--acc)}
-  .logo{font-weight:800;font-size:17px;white-space:nowrap}
-  .logo small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
-  .vtitle{flex:1;min-width:180px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .vtitle a{color:var(--mut)}
+  html{color-scheme:dark}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(1100px 700px at 12% -8%, rgba(129,140,248,.13), transparent 60%),
+      radial-gradient(900px 650px at 108% 108%, rgba(34,211,238,.09), transparent 55%),
+      var(--bg0);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 헤더 ---------- */
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+    padding:12px 20px;background:rgba(8,11,20,.78);
+    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+    border-bottom:1px solid var(--border)}
+  header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
+  .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
+    font-size:13px;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--border);background:var(--card);transition:.18s}
+  .backlink:hover{color:var(--tx);border-color:var(--border2);background:var(--card2)}
+  .logo{font-weight:800;font-size:16px;white-space:nowrap;letter-spacing:-.02em;line-height:1.25;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+    color:var(--dim);-webkit-text-fill-color:var(--dim)}
+  .vtitle{flex:1;min-width:140px;color:var(--dim);font-size:12.5px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .vtitle a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--dim)}
+  .vtitle a:hover{color:var(--tx)}
+
+  /* ---------- 컨트롤 ---------- */
   .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  button,select{background:var(--card);color:var(--tx);border:1px solid #313a4d;border-radius:9px;
-    padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
-  button:hover,select:hover{background:var(--card2)}
-  button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-  .ns{margin:12px 18px;padding:12px 14px;background:#3a2c14;border:1px solid #7a5b1e;border-radius:10px;
-    font-size:13px;line-height:1.6;color:#ffd98a}
-  main{display:flex;gap:16px;padding:16px 18px;max-width:1280px;margin:0 auto;align-items:flex-start}
-  #left{flex:1.15;min-width:340px;position:sticky;top:64px}
-  #right{flex:1;min-width:320px;max-height:calc(100vh - 90px);overflow-y:auto;
-    background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:10px}
-  #player{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--border);
+    border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:700;
+    padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+  .seg button:hover{color:var(--tx)}
+  .seg button.on{background:var(--grad);color:#081018;box-shadow:0 2px 12px rgba(34,211,238,.3)}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);
+    color:var(--tx);border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:.18s;white-space:nowrap}
+  .pill:hover{border-color:var(--border2);background:var(--card2)}
+  #btnLoop.on{background:var(--grad);border-color:transparent;color:#081018;
+    animation:loopGlow 2.2s ease-in-out infinite}
+  @keyframes loopGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.35)}50%{box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+  #btnTR.on{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.4);color:var(--acc2)}
+
+  .ns{margin:14px 20px;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.7;
+    background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.28);color:#fde68a}
+
+  /* ---------- 레이아웃 ---------- */
+  main{display:flex;gap:18px;padding:18px 20px 48px;max-width:1240px;margin:0 auto;align-items:flex-start}
+  #left{flex:1.1;min-width:340px;position:sticky;top:78px}
+  #right{flex:1;min-width:330px;max-height:calc(100vh - 100px);overflow-y:auto;
+    background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:12px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #right::-webkit-scrollbar{width:8px}
+  #right::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);border-radius:8px}
+  #right::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.22)}
+  #right::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- 플레이어 ---------- */
+  .pwrap{border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--border);
+    box-shadow:0 14px 48px rgba(0,0,0,.55)}
+  #player{width:100%;aspect-ratio:16/9}
+  .prow{display:flex;align-items:center;gap:12px;margin-top:10px}
+  #pbar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.1);cursor:pointer;overflow:hidden}
+  #pfill{height:100%;width:0;border-radius:6px;background:var(--grad);transition:width .2s linear}
+  #ptime{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
   #origlink{margin-top:10px}
-  #origlink a{display:inline-block;background:var(--card);border:1px solid #313a4d;border-radius:9px;
-    padding:7px 12px;font-size:13px;color:var(--tx);text-decoration:none}
-  #now{margin-top:12px;background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:16px 18px;min-height:110px}
-  #now .tag{font-size:11px;color:var(--acc2);letter-spacing:.06em;margin-bottom:6px}
-  #now .ja{font-size:24px;line-height:1.8;font-weight:600}
-  #now .ko{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
-  #now .hint{font-size:12px;color:var(--mut);margin-top:10px}
-  #status{font-size:12px;color:var(--mut);padding:6px 8px 10px}
-  .line{padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
-  .line:hover{background:var(--card)}
-  .line.active{background:var(--card2);border-color:var(--acc)}
-  .line.looped{border-color:var(--acc2)}
-  .line .meta{display:flex;gap:8px;align-items:center;margin-bottom:4px}
-  .line .ts{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
-  .line .ja{font-size:17px;line-height:1.9}
-  .line .ko{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+  #origlink a{display:inline-flex;align-items:center;gap:6px;background:var(--card);
+    border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:12.5px;
+    font-weight:600;color:var(--mut);text-decoration:none;transition:.18s}
+  #origlink a:hover{color:var(--tx);border-color:var(--border2);background:var(--card2)}
+
+  /* ---------- 지금 문장 ---------- */
+  #now{margin-top:14px;border-radius:18px;padding:18px 20px;min-height:104px;
+    border:1.5px solid transparent;
+    background:linear-gradient(var(--solid),var(--solid)) padding-box,
+               linear-gradient(120deg,rgba(129,140,248,.55),rgba(34,211,238,.4)) border-box;
+    box-shadow:0 10px 36px rgba(0,0,0,.4)}
+  #now .tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc2);margin-bottom:8px}
+  #now .ja{font-size:24px;line-height:1.85;font-weight:650;letter-spacing:-.01em}
+  #now .ko{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.6}
+  #now .hint{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+
+  /* ---------- 자막 목록 ---------- */
+  #status{font-size:11.5px;color:var(--dim);padding:4px 8px 10px;letter-spacing:.02em}
+  #status::before{content:'●';color:var(--acc2);font-size:8px;margin-right:7px;vertical-align:1.5px}
+  .line{position:relative;padding:12px 14px 12px 18px;border-radius:14px;cursor:pointer;
+    border:1px solid transparent;margin-bottom:5px;
+    transition:background .18s,border-color .18s,opacity .35s,transform .1s;
+    animation:rise .45s ease backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .line:hover{background:var(--card);border-color:var(--border)}
+  .line:active{transform:scale(.99)}
+  .line.past{opacity:.38}
+  .line.active{background:var(--grad-soft);border-color:rgba(129,140,248,.5);
+    box-shadow:0 4px 26px rgba(129,140,248,.13)}
+  .line.active::before{content:'';position:absolute;left:6px;top:14%;bottom:14%;width:3px;
+    border-radius:3px;background:var(--grad)}
+  .line.looped{border-color:rgba(34,211,238,.55)}
+  .line.looped::after{content:'';position:absolute;inset:-1px;border-radius:14px;pointer-events:none;
+    animation:loopRing 2s ease-in-out infinite}
+  @keyframes loopRing{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.28)}50%{box-shadow:0 0 0 6px rgba(34,211,238,0)}}
+  .line .meta{display:flex;gap:8px;align-items:center;margin-bottom:5px}
+  .line .num{font-size:10.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.06);padding:2px 7px;border-radius:6px}
+  .line .ts{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .line .ja{font-size:17.5px;line-height:2;letter-spacing:-.01em}
+  .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
   body.noko .ko{display:none}
-  .yomi{color:var(--acc2);font-size:.78em;font-weight:400}
+  .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+
+  /* ---------- 모바일 ---------- */
   @media (max-width:860px){
-    main{flex-direction:column}
-    #left{position:static;width:100%}
-    #right{width:100%;max-height:none}
+    main{flex-direction:column;padding:14px 14px 104px;gap:14px}
+    #left{position:static;width:100%;min-width:0}
+    #right{width:100%;min-width:0;max-height:none}
+    header{padding:10px 14px}
+    .vtitle{display:none}
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:center;
+      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(8,11,20,.9);
+      backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+      border-top:1px solid var(--border)}
+    .seg button{padding:7px 11px}
+    .pill{padding:9px 14px}
   }
 </style>
 </head>
 <body>
 <header>
   <a class="backlink" href="index.html?list">← 목록</a>
-  <div class="logo">🎌 닛폰 쉐도잉<small>한자+히라가나+한국어 병행</small></div>
+  <div class="logo">닛폰 쉐도잉<small>한자 · 히라가나 · 한국어</small></div>
   <div class="vtitle" id="vtitle"></div>
   <div class="ctrl">
-    <select id="rate" title="재생 속도">
-      <option value="0.5">속도 0.5×</option>
-      <option value="0.75">속도 0.75×</option>
-      <option value="1" selected>속도 1×</option>
-    </select>
-    <button id="btnLoop" title="현재 줄 무한 반복">🔁 루프 OFF</button>
-    <button id="btnTR" title="한국어 해설 숨기기/보이기">🇰🇷 해설 ON</button>
+    <span class="seg" id="rateSeg" title="재생 속도">
+      <button data-rate="0.5">0.5×</button>
+      <button data-rate="0.75">0.75×</button>
+      <button data-rate="1" class="on">1×</button>
+    </span>
+    <button id="btnLoop" class="pill" title="현재 문장 무한 반복">루프 OFF</button>
+    <button id="btnTR" class="pill on" title="한국어 해설 숨기기/보이기">해설 ON</button>
   </div>
 </header>
 <noscript><div class="ns">⚠️ 재생·반복 기능은 자바스크립트가 필요해요. 파일 미리보기로 여신 경우, 링크를 <b>사파리</b>에서 열어주세요. 자막·히라가나·해석은 아래 목록에 다 들어 있어요.</div></noscript>
 <main>
   <section id="left">
-    <div id="player"></div>
-    <div id="origlink"><a id="olink" href="https://www.youtube.com/watch?v=mBHmbRKY7LE" target="_blank" rel="noopener">▶ 원본 영상에서 재생 ↗</a></div>
+    <div class="pwrap"><div id="player"></div></div>
+    <div class="prow" id="prow">
+      <div id="pbar"><div id="pfill"></div></div>
+      <div id="ptime">--:--</div>
+    </div>
+    <div id="origlink"><a id="olink" href="https://www.youtube.com/watch?v=mBHmbRKY7LE" target="_blank" rel="noopener">원본 영상에서 재생 ↗</a></div>
     <div id="now">
       <div class="tag" id="nowTag">준비 중…</div>
       <div class="ja" id="nowJa"></div>
       <div class="ko" id="nowKo"></div>
-      <div class="hint">줄을 클릭하면 그 부분만 🔁 반복 + 속도가 0.75×로 바뀌며 쉐도잉에 좋아요.</div>
+      <div class="hint">줄을 탭하면 그 문장만 🔁 반복 + 0.75× 속도로 천천히들려줘요 — 따라 말하기(쉐도잉)에 좋아요.</div>
     </div>
   </section>
   <section id="right">
     <div id="status">자막 목록</div>
     <div id="lines">
-<div class="line" data-i="0"><div class="meta"><span class="ts">00:00</span></div><div class="ja">学校<span class="yomi">(がっこう)</span>か。いい思い出<span class="yomi">(おもいで)</span>ないわ。それや、お</div><div class="ko"></div></div>
-<div class="line" data-i="1"><div class="meta"><span class="ts">00:04</span></div><div class="ja">さらぎ。</div><div class="ko"></div></div>
-<div class="line" data-i="2"><div class="meta"><span class="ts">00:09</span></div><div class="ja">志<span class="yomi">(こころざし)</span>シバさん、なんで置い<span class="yomi">(おい)</span>てったの。</div><div class="ko"></div></div>
-<div class="line" data-i="3"><div class="meta"><span class="ts">00:14</span></div><div class="ja">止まら<span class="yomi">(とまら)</span>ない。</div><div class="ko"></div></div>
-<div class="line" data-i="4"><div class="meta"><span class="ts">00:15</span></div><div class="ja">なんか青春<span class="yomi">(せいしゅん)</span>って感じ<span class="yomi">(かんじ)</span>だぜ。</div><div class="ko"></div></div>
-<div class="line" data-i="5"><div class="meta"><span class="ts">00:17</span></div><div class="ja">生き残れる<span class="yomi">(いきのこれる)</span>気<span class="yomi">(き)</span>がしない。</div><div class="ko"></div></div>
-<div class="line" data-i="6"><div class="meta"><span class="ts">00:19</span></div><div class="ja">俺<span class="yomi">(おれ)</span>も手伝う<span class="yomi">(てつだう)</span>。</div><div class="ko"></div></div>
-<div class="line" data-i="7"><div class="meta"><span class="ts">00:20</span></div><div class="ja">データバンクを探す<span class="yomi">(さがす)</span>だなんて。昔<span class="yomi">(むかし)</span>[音楽<span class="yomi">(おんがく)</span>]</div><div class="ko"></div></div>
-<div class="line" data-i="8"><div class="meta"><span class="ts">00:23</span></div><div class="ja">はそんなおバカな3人<span class="yomi">(にん)</span>がいましたね。</div><div class="ko"></div></div>
-<div class="line" data-i="9"><div class="meta"><span class="ts">00:26</span></div><div class="ja">さあ、ワンタイム。</div><div class="ko"></div></div>
-<div class="line" data-i="10"><div class="meta"><span class="ts">00:27</span></div><div class="ja">お前<span class="yomi">(おまえ)</span>、なんか策<span class="yomi">(さく)</span>でもあんのかよ。俺<span class="yomi">(おれ)</span>、浮き<span class="yomi">(うき)</span></div><div class="ko"></div></div>
-<div class="line" data-i="11"><div class="meta"><span class="ts">00:30</span></div><div class="ja">製造<span class="yomi">(せいぞう)</span>かな。エースださ。</div><div class="ko"></div></div>
-<div class="line" data-i="12"><div class="meta"><span class="ts">00:32</span></div><div class="ja">友達<span class="yomi">(ともだち)</span>作っ<span class="yomi">(つくっ)</span>て、うまい[音楽<span class="yomi">(おんがく)</span>]もんたくさん</div><div class="ko"></div></div>
-<div class="line" data-i="13"><div class="meta"><span class="ts">00:34</span></div><div class="ja">食べ<span class="yomi">(たべ)</span>て、もっと学校<span class="yomi">(がっこう)</span>を楽しむ<span class="yomi">(たのしむ)</span>。</div><div class="ko"></div></div>
-<div class="line" data-i="14"><div class="meta"><span class="ts">00:39</span></div><div class="ja">ダメだよ。君<span class="yomi">(きみ)</span>は僕<span class="yomi">(ぼく)</span>のお人形<span class="yomi">(にんぎょう)</span>さんなん</div><div class="ko"></div></div>
-<div class="line" data-i="15"><div class="meta"><span class="ts">00:42</span></div><div class="ja">だから。[咳払い<span class="yomi">(せきばらい)</span>]</div><div class="ko"></div></div>
-<div class="line" data-i="16"><div class="meta"><span class="ts">00:43</span></div><div class="ja">さあ、[音楽<span class="yomi">(おんがく)</span>]僕ら<span class="yomi">(ぼくら)</span>はどこへ行こ<span class="yomi">(いこ)</span>う。君<span class="yomi">(きみ)</span>と</div><div class="ko"></div></div>
-<div class="line" data-i="17"><div class="meta"><span class="ts">00:48</span></div><div class="ja">心<span class="yomi">(こころ)</span>の傷<span class="yomi">(きず)</span>。</div><div class="ko"></div></div>
-<div class="line" data-i="18"><div class="meta"><span class="ts">00:50</span></div><div class="ja">あいつは俺<span class="yomi">(おれ)</span>の母親<span class="yomi">(ははおや)</span>を殺し<span class="yomi">(ころし)</span>た男<span class="yomi">(おとこ)</span>だ。もうすぐ</div><div class="ko"></div></div>
-<div class="line" data-i="19"><div class="meta"><span class="ts">00:53</span></div><div class="ja">[音楽<span class="yomi">(おんがく)</span>]全て<span class="yomi">(すべて)</span>終わる<span class="yomi">(おわる)</span>か。</div><div class="ko"></div></div>
-<div class="line" data-i="20"><div class="meta"><span class="ts">00:55</span></div><div class="ja">青春<span class="yomi">(せいしゅん)</span>を壊す<span class="yomi">(こわす)</span>な。</div><div class="ko"></div></div>
-<div class="line" data-i="21"><div class="meta"><span class="ts">00:58</span></div><div class="ja">いい青春<span class="yomi">(せいしゅん)</span>映画<span class="yomi">(えいが)</span>が撮れ<span class="yomi">(とれ)</span>そうだ。</div><div class="ko"></div></div>
-<div class="line" data-i="22"><div class="meta"><span class="ts">01:01</span></div><div class="ja">知ら<span class="yomi">(しら)</span>なかったのか。赤<span class="yomi">(あか)</span>音<span class="yomi">(おん)</span>莉央<span class="yomi">(ひさし)</span>は。</div><div class="ko"></div></div>
-<div class="line" data-i="23"><div class="meta"><span class="ts">01:04</span></div><div class="ja">晃<span class="yomi">(あきら)</span>。</div><div class="ko"></div></div>
-<div class="line" data-i="24"><div class="meta"><span class="ts">01:04</span></div><div class="ja">金<span class="yomi">(きむ)</span>ぐり。二度と<span class="yomi">(にどと)</span>映画<span class="yomi">(えいが)</span>を撮れ<span class="yomi">(とれ)</span>なくしてやる。</div><div class="ko"></div></div>
-<div class="line" data-i="25"><div class="meta"><span class="ts">01:14</span></div><div class="ja">話し<span class="yomi">(はなし)</span>たいことがある。</div><div class="ko"></div></div>
-<div class="line" data-i="26"><div class="meta"><span class="ts">01:16</span></div><div class="ja">聴い<span class="yomi">(きい)</span>て[音楽<span class="yomi">(おんがく)</span>]くれるか。</div><div class="ko"></div></div>
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:00</span></div><div class="ja">学校<span class="yomi">(がっこう)</span>か。いい思い出<span class="yomi">(おもいで)</span>ないわ。それや、お</div><div class="ko">학교? 좋은 추억이 없어. 그래,</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:04</span></div><div class="ja">さらぎ。</div><div class="ko">깨끗이.</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:09</span></div><div class="ja">志<span class="yomi">(こころざし)</span>シバさん、なんで置い<span class="yomi">(おい)</span>てったの。</div><div class="ko">시시바씨, 어째서 두고 있었어.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:14</span></div><div class="ja">止まら<span class="yomi">(とまら)</span>ない。</div><div class="ko">멈추지 않는다.</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:15</span></div><div class="ja">なんか青春<span class="yomi">(せいしゅん)</span>って感じ<span class="yomi">(かんじ)</span>だぜ。</div><div class="ko">왠지 청춘이라는 느낌이다.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:17</span></div><div class="ja">生き残れる<span class="yomi">(いきのこれる)</span>気<span class="yomi">(き)</span>がしない。</div><div class="ko">살아남을 것 같지 않다.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:19</span></div><div class="ja">俺<span class="yomi">(おれ)</span>も手伝う<span class="yomi">(てつだう)</span>。</div><div class="ko">나도 도울 것이다.</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:20</span></div><div class="ja">データバンクを探す<span class="yomi">(さがす)</span>だなんて。昔<span class="yomi">(むかし)</span>[音楽<span class="yomi">(おんがく)</span>]</div><div class="ko">데이터 뱅크를 찾는다니. 옛날 [음악]</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:23</span></div><div class="ja">はそんなおバカな3人<span class="yomi">(にん)</span>がいましたね。</div><div class="ko">그런 어리석은 세 사람이있었습니다.</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:26</span></div><div class="ja">さあ、ワンタイム。</div><div class="ko">자, 한 번.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:27</span></div><div class="ja">お前<span class="yomi">(おまえ)</span>、なんか策<span class="yomi">(さく)</span>でもあんのかよ。俺<span class="yomi">(おれ)</span>、浮き<span class="yomi">(うき)</span></div><div class="ko">너, 왠지 책이라도 저런가. 나, 뜨다</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:30</span></div><div class="ja">製造<span class="yomi">(せいぞう)</span>かな。エースださ。</div><div class="ko">제조일까. 에이스야.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:32</span></div><div class="ja">友達<span class="yomi">(ともだち)</span>作っ<span class="yomi">(つくっ)</span>て、うまい[音楽<span class="yomi">(おんがく)</span>]もんたくさん</div><div class="ko">친구 만들기, 잘 [음악] 몬 많이</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:34</span></div><div class="ja">食べ<span class="yomi">(たべ)</span>て、もっと学校<span class="yomi">(がっこう)</span>を楽しむ<span class="yomi">(たのしむ)</span>。</div><div class="ko">먹고 더 학교를 즐긴다.</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:39</span></div><div class="ja">ダメだよ。君<span class="yomi">(きみ)</span>は僕<span class="yomi">(ぼく)</span>のお人形<span class="yomi">(にんぎょう)</span>さんなん</div><div class="ko">안돼. 너는 내 인형이야.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:42</span></div><div class="ja">だから。[咳払い<span class="yomi">(せきばらい)</span>]</div><div class="ko">그래서. [기침]</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:43</span></div><div class="ja">さあ、[音楽<span class="yomi">(おんがく)</span>]僕ら<span class="yomi">(ぼくら)</span>はどこへ行こ<span class="yomi">(いこ)</span>う。君<span class="yomi">(きみ)</span>と</div><div class="ko">자, [음악] 우리는 어디로 가자. 너와</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:48</span></div><div class="ja">心<span class="yomi">(こころ)</span>の傷<span class="yomi">(きず)</span>。</div><div class="ko">마음의 상처.</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:50</span></div><div class="ja">あいつは俺<span class="yomi">(おれ)</span>の母親<span class="yomi">(ははおや)</span>を殺し<span class="yomi">(ころし)</span>た男<span class="yomi">(おとこ)</span>だ。もうすぐ</div><div class="ko">그 녀석은 내 어머니를 죽인 남자다. 곧</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">00:53</span></div><div class="ja">[音楽<span class="yomi">(おんがく)</span>]全て<span class="yomi">(すべて)</span>終わる<span class="yomi">(おわる)</span>か。</div><div class="ko">[음악] 모두 끝나는가?</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">00:55</span></div><div class="ja">青春<span class="yomi">(せいしゅん)</span>を壊す<span class="yomi">(こわす)</span>な。</div><div class="ko">청춘을 깨지 마라.</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">00:58</span></div><div class="ja">いい青春<span class="yomi">(せいしゅん)</span>映画<span class="yomi">(えいが)</span>が撮れ<span class="yomi">(とれ)</span>そうだ。</div><div class="ko">좋은 청춘 영화를 찍을 것 같다.</div></div>
+<div class="line" data-i="22"><div class="meta"><span class="num">23</span><span class="ts">01:01</span></div><div class="ja">知ら<span class="yomi">(しら)</span>なかったのか。赤<span class="yomi">(あか)</span>音<span class="yomi">(おん)</span>莉央<span class="yomi">(ひさし)</span>は。</div><div class="ko">몰랐던 것인가. 아카네 리오는.</div></div>
+<div class="line" data-i="23"><div class="meta"><span class="num">24</span><span class="ts">01:04</span></div><div class="ja">晃<span class="yomi">(あきら)</span>。</div><div class="ko">아키라.</div></div>
+<div class="line" data-i="24"><div class="meta"><span class="num">25</span><span class="ts">01:04</span></div><div class="ja">金<span class="yomi">(きむ)</span>ぐり。二度と<span class="yomi">(にどと)</span>映画<span class="yomi">(えいが)</span>を撮れ<span class="yomi">(とれ)</span>なくしてやる。</div><div class="ko">골드. 다시 영화를 찍을 수 없게 해준다.</div></div>
+<div class="line" data-i="25"><div class="meta"><span class="num">26</span><span class="ts">01:14</span></div><div class="ja">話し<span class="yomi">(はなし)</span>たいことがある。</div><div class="ko">말하고 싶은 일이 있다.</div></div>
+<div class="line" data-i="26"><div class="meta"><span class="num">27</span><span class="ts">01:16</span></div><div class="ja">聴い<span class="yomi">(きい)</span>て[音楽<span class="yomi">(おんがく)</span>]くれるか。</div><div class="ko">듣고 [음악] 줄까.</div></div>
     </div>
   </section>
 </main>
 
-<script>window.STUDY = {"vid": "mBHmbRKY7LE", "title": "TVアニメ『SAKAMOTO DAYS』第2期 メインPV第2弾｜Season 2 Main Trailer 2｜2027.01.18 ON AIR", "lines": [{"s": 0.32, "e": 7.8, "ja": "学校か。いい思い出ないわ。それや、お", "ko": ""}, {"s": 4.6, "e": 7.8, "ja": "さらぎ。", "ko": ""}, {"s": 9.64, "e": 14.46, "ja": "志シバさん、なんで置いてったの。", "ko": ""}, {"s": 14.68, "e": 17.84, "ja": "止まらない。", "ko": ""}, {"s": 15.76, "e": 19.56, "ja": "なんか青春って感じだぜ。", "ko": ""}, {"s": 17.84, "e": 20.8, "ja": "生き残れる気がしない。", "ko": ""}, {"s": 19.56, "e": 23.08, "ja": "俺も手伝う。", "ko": ""}, {"s": 20.8, "e": 26.4, "ja": "データバンクを探すだなんて。昔[音楽]", "ko": ""}, {"s": 23.08, "e": 27.4, "ja": "はそんなおバカな3人がいましたね。", "ko": ""}, {"s": 26.4, "e": 30.16, "ja": "さあ、ワンタイム。", "ko": ""}, {"s": 27.4, "e": 32.24, "ja": "お前、なんか策でもあんのかよ。俺、浮き", "ko": ""}, {"s": 30.16, "e": 34.48, "ja": "製造かな。エースださ。", "ko": ""}, {"s": 32.24, "e": 38.32, "ja": "友達作って、うまい[音楽]もんたくさん", "ko": ""}, {"s": 34.48, "e": 38.32, "ja": "食べて、もっと学校を楽しむ。", "ko": ""}, {"s": 39.22, "e": 43.9, "ja": "ダメだよ。君は僕のお人形さんなん", "ko": ""}, {"s": 42.86, "e": 48.34, "ja": "だから。[咳払い]", "ko": ""}, {"s": 43.9, "e": 50.2, "ja": "さあ、[音楽]僕らはどこへ行こう。君と", "ko": ""}, {"s": 48.34, "e": 53.71, "ja": "心の傷。", "ko": ""}, {"s": 50.2, "e": 55.74, "ja": "あいつは俺の母親を殺した男だ。もうすぐ", "ko": ""}, {"s": 53.71, "e": 58.1, "ja": "[音楽]全て終わるか。", "ko": ""}, {"s": 55.74, "e": 61.06, "ja": "青春を壊すな。", "ko": ""}, {"s": 58.1, "e": 64.05, "ja": "いい青春映画が撮れそうだ。", "ko": ""}, {"s": 61.06, "e": 64.1, "ja": "知らなかったのか。赤音莉央は。", "ko": ""}, {"s": 64.05, "e": 69.42, "ja": "晃。", "ko": ""}, {"s": 64.1, "e": 69.42, "ja": "金ぐり。二度と映画を撮れなくしてやる。", "ko": ""}, {"s": 74.46, "e": 78.98, "ja": "話したいことがある。", "ko": ""}, {"s": 76.34, "e": 78.98, "ja": "聴いて[音楽]くれるか。", "ko": ""}]};</script>
+<script>window.STUDY = {"vid": "mBHmbRKY7LE", "title": "TVアニメ『SAKAMOTO DAYS』第2期 メインPV第2弾｜Season 2 Main Trailer 2｜2027.01.18 ON AIR", "lines": [{"s": 0.32, "e": 7.8, "ja": "学校か。いい思い出ないわ。それや、お", "ko": "학교? 좋은 추억이 없어. 그래,"}, {"s": 4.6, "e": 7.8, "ja": "さらぎ。", "ko": "깨끗이."}, {"s": 9.64, "e": 14.46, "ja": "志シバさん、なんで置いてったの。", "ko": "시시바씨, 어째서 두고 있었어."}, {"s": 14.68, "e": 17.84, "ja": "止まらない。", "ko": "멈추지 않는다."}, {"s": 15.76, "e": 19.56, "ja": "なんか青春って感じだぜ。", "ko": "왠지 청춘이라는 느낌이다."}, {"s": 17.84, "e": 20.8, "ja": "生き残れる気がしない。", "ko": "살아남을 것 같지 않다."}, {"s": 19.56, "e": 23.08, "ja": "俺も手伝う。", "ko": "나도 도울 것이다."}, {"s": 20.8, "e": 26.4, "ja": "データバンクを探すだなんて。昔[音楽]", "ko": "데이터 뱅크를 찾는다니. 옛날 [음악]"}, {"s": 23.08, "e": 27.4, "ja": "はそんなおバカな3人がいましたね。", "ko": "그런 어리석은 세 사람이있었습니다."}, {"s": 26.4, "e": 30.16, "ja": "さあ、ワンタイム。", "ko": "자, 한 번."}, {"s": 27.4, "e": 32.24, "ja": "お前、なんか策でもあんのかよ。俺、浮き", "ko": "너, 왠지 책이라도 저런가. 나, 뜨다"}, {"s": 30.16, "e": 34.48, "ja": "製造かな。エースださ。", "ko": "제조일까. 에이스야."}, {"s": 32.24, "e": 38.32, "ja": "友達作って、うまい[音楽]もんたくさん", "ko": "친구 만들기, 잘 [음악] 몬 많이"}, {"s": 34.48, "e": 38.32, "ja": "食べて、もっと学校を楽しむ。", "ko": "먹고 더 학교를 즐긴다."}, {"s": 39.22, "e": 43.9, "ja": "ダメだよ。君は僕のお人形さんなん", "ko": "안돼. 너는 내 인형이야."}, {"s": 42.86, "e": 48.34, "ja": "だから。[咳払い]", "ko": "그래서. [기침]"}, {"s": 43.9, "e": 50.2, "ja": "さあ、[音楽]僕らはどこへ行こう。君と", "ko": "자, [음악] 우리는 어디로 가자. 너와"}, {"s": 48.34, "e": 53.71, "ja": "心の傷。", "ko": "마음의 상처."}, {"s": 50.2, "e": 55.74, "ja": "あいつは俺の母親を殺した男だ。もうすぐ", "ko": "그 녀석은 내 어머니를 죽인 남자다. 곧"}, {"s": 53.71, "e": 58.1, "ja": "[音楽]全て終わるか。", "ko": "[음악] 모두 끝나는가?"}, {"s": 55.74, "e": 61.06, "ja": "青春を壊すな。", "ko": "청춘을 깨지 마라."}, {"s": 58.1, "e": 64.05, "ja": "いい青春映画が撮れそうだ。", "ko": "좋은 청춘 영화를 찍을 것 같다."}, {"s": 61.06, "e": 64.1, "ja": "知らなかったのか。赤音莉央は。", "ko": "몰랐던 것인가. 아카네 리오는."}, {"s": 64.05, "e": 69.42, "ja": "晃。", "ko": "아키라."}, {"s": 64.1, "e": 69.42, "ja": "金ぐり。二度と映画を撮れなくしてやる。", "ko": "골드. 다시 영화를 찍을 수 없게 해준다."}, {"s": 74.46, "e": 78.98, "ja": "話したいことがある。", "ko": "말하고 싶은 일이 있다."}, {"s": 76.34, "e": 78.98, "ja": "聴いて[音楽]くれるか。", "ko": "듣고 [음악] 줄까."}]};</script>
 <script>
 const STUDY = window.STUDY;
 const $ = id => document.getElementById(id);
-const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let player=null, rows=[], active=-1, loopIdx=null, playing=false;
-let readyFired=false, plainDone=false;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let player = null, rows = [], active = -1, loopIdx = null, playing = false;
+let readyFired = false, plainDone = false;
+let curRate = parseFloat(localStorage.getItem('ns_rate') || '1') || 1;
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fmt(t){t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 
+// ---------- 재생 속도 (세그먼트) ----------
+function setRateUI(v){
+  document.querySelectorAll('#rateSeg button').forEach(b =>
+    b.classList.toggle('on', parseFloat(b.dataset.rate) === v));
+}
+function applyRate(){ if(player && !plainDone){ try{ player.setPlaybackRate(curRate); }catch(e){} } }
+function setRate(v, save){
+  curRate = v; setRateUI(v); applyRate();
+  if(save) localStorage.setItem('ns_rate', String(v));
+}
+document.querySelectorAll('#rateSeg button').forEach(b =>
+  b.addEventListener('click', () => setRate(parseFloat(b.dataset.rate), true)));
+setRateUI(curRate);
+
 // ---------- 자막 행 (정적 HTML로 이미 렌더됨 — JS는 상호작용만 담당) ----------
 function buildRows(){
-  rows=[...document.querySelectorAll('.line')].map((el,i)=>({
-    el, jaEl:el.querySelector('.ja'), html:el.querySelector('.ja').innerHTML,
-    data:STUDY.lines[i]
+  rows = [...document.querySelectorAll('.line')].map((el,i)=>({
+    el, html: el.querySelector('.ja').innerHTML, data: STUDY.lines[i]
   }));
-  rows.forEach((r,i)=>r.el.addEventListener('click',()=>seekLine(i)));
-  $('vtitle').innerHTML=esc(STUDY.title)+' · <a href="https://www.youtube.com/watch?v='+STUDY.vid+'" target="_blank">원본 영상 ↗</a>';
-  $('status').textContent='자막 '+rows.length+'줄 · 한자+히라가나+해석 완료 · 줄 클릭 → 그 구간 반복';
+  rows.forEach((r,i)=>{
+    r.el.addEventListener('click', ()=>seekLine(i));
+    r.el.style.animationDelay = Math.min(i*35, 700) + 'ms';
+  });
+  $('vtitle').innerHTML = esc(STUDY.title) + ' · <a href="https://www.youtube.com/watch?v='+STUDY.vid+'" target="_blank" rel="noopener">원본 영상 ↗</a>';
+  $('status').textContent = '자막 ' + rows.length + '줄 · 줄을 탭하면 그 구간을 반복해요';
 }
 
 // ---------- 플레이어 ----------
 function loadYT(){
-  const tag=document.createElement('script');
-  tag.src='https://www.youtube.com/iframe_api';
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady=function(){
+  window.onYouTubeIframeAPIReady = function(){
     try{
-      player=new YT.Player('player',{
-        videoId:STUDY.vid,
+      player = new YT.Player('player',{
+        videoId: STUDY.vid,
         playerVars:{rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
         events:{onReady:onReady,onStateChange:onState,onError:onErr}
       });
@@ -161,101 +273,134 @@ function loadYT(){
 }
 function plainEmbed(reason){
   if(plainDone) return;
-  plainDone=true;
-  const iv=document.createElement('iframe');
-  iv.src='https://www.youtube.com/embed/'+STUDY.vid+'?playsinline=1&rel=0&modestbranding=1';
-  iv.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  iv.allowFullscreen=true;
-  iv.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000';
-  const ph=document.getElementById('player');
+  plainDone = true;
+  const iv = document.createElement('iframe');
+  iv.src = 'https://www.youtube.com/embed/'+STUDY.vid+'?playsinline=1&rel=0&modestbranding=1';
+  iv.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iv.allowFullscreen = true;
+  iv.style.cssText = 'width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000';
+  const ph = document.getElementById('player');
   if(ph) ph.replaceWith(iv);
-  $('nowTag').textContent='ℹ️ 단순 재생 모드'+(reason?' — '+reason:'');
-  $('nowKo').textContent='위 플레이어에서 재생은 되지만 반복·속도 조절·자동 동기화는 꺼집니다. 자막 학습(한자+히라가나+해석)은 그대로 사용 가능. 그래도 안 되면 "원본 영상에서 재생"을 눌러주세요.';
+  const prow = $('prow'); if(prow) prow.style.display = 'none';
+  $('nowTag').textContent = 'ℹ️ 단순 재생 모드' + (reason ? ' — ' + reason : '');
+  $('nowKo').textContent = '위 플레이어에서 재생은 되지만 반복·속도 조절·자동 동기화는 꺼집니다. 자막 학습(한자+히라가나+해석)은 그대로 사용 가능. 그래도 안 되면 "원본 영상에서 재생"을 눌러주세요.';
 }
 function onErr(e){
-  const msgs={2:'잘못된 영상 ID',5:'HTML5 재생 오류',100:'영상을 찾을 수 없거나 비공개',
+  const msgs = {2:'잘못된 영상 ID',5:'HTML5 재생 오류',100:'영상을 찾을 수 없거나 비공개',
     101:'이 영상은 외부 사이트 삽입이 차단되었어요',150:'이 영상은 외부 사이트 삽입이 차단되었어요',
     153:'플레이어 구성 오류'};
-  plainEmbed(msgs[e.data]||('오류 '+e.data));
+  plainEmbed(msgs[e.data] || ('오류 ' + e.data));
 }
 function onReady(){
-  readyFired=true;
-  setInterval(tick,200);
-  try{ player.setPlaybackRate(parseFloat($('rate').value)); }catch(e){}
+  readyFired = true;
+  setInterval(tick, 200);
+  applyRate();
   paintNow(active);
 }
-function onState(e){ playing = (e.data===YT.PlayerState.PLAYING); }
+function onState(e){ playing = (e.data === YT.PlayerState.PLAYING); }
 function tick(){
-  if(plainDone||!player||!player.getCurrentTime) return;
-  let t; try{ t=player.getCurrentTime(); }catch(e){ return; }
+  if(plainDone || !player || !player.getCurrentTime) return;
+  let t; try{ t = player.getCurrentTime(); }catch(e){ return; }
+  // 진행바
+  let dur = 0; try{ dur = player.getDuration ? player.getDuration() : 0; }catch(e){}
+  if(dur > 0){
+    $('pfill').style.width = Math.min(100, t/dur*100) + '%';
+    $('ptime').textContent = fmt(t) + ' / ' + fmt(dur);
+  }
   // 루프: 선택 줄 구간 밖으로 벗어나면 다시 시작
-  if(loopIdx!=null){
-    const L=STUDY.lines[loopIdx];
-    if(t>=L.e-0.03 || t<L.s-0.5){ try{player.seekTo(L.s+0.01,true);player.playVideo();}catch(e){} }
+  if(loopIdx != null){
+    const L = STUDY.lines[loopIdx];
+    if(t >= L.e - 0.03 || t < L.s - 0.5){ try{player.seekTo(L.s+0.01,true);player.playVideo();}catch(e){} }
   }
   // 현재 줄 찾기
-  let idx=-1;
+  let idx = -1;
   for(let i=0;i<STUDY.lines.length;i++){
-    const L=STUDY.lines[i];
-    if(t>=L.s-0.2 && t<L.e+0.3){ idx=i; break; }
-    if(t<L.s-0.2){ idx=i-1; break; } // 사이 구간: 마지막 줄 유지
+    const L = STUDY.lines[i];
+    if(t >= L.s-0.2 && t < L.e+0.3){ idx = i; break; }
+    if(t < L.s-0.2){ idx = i-1; break; } // 사이 구간: 마지막 줄 유지
   }
-  if(idx!==active){ setActive(idx); }
+  if(idx !== active){ setActive(idx); }
 }
 function setActive(idx){
-  if(active>=0&&rows[active]) rows[active].el.classList.remove('active');
-  active=idx;
-  if(idx>=0&&rows[idx]){
+  if(active >= 0 && rows[active]) rows[active].el.classList.remove('active');
+  active = idx;
+  rows.forEach((r,i) => r.el.classList.toggle('past', idx >= 0 && i < idx));
+  if(idx >= 0 && rows[idx]){
     rows[idx].el.classList.add('active');
-    if(playing) rows[idx].el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(playing) rows[idx].el.scrollIntoView({block:'nearest', behavior:'smooth'});
   }
   paintNow(idx);
 }
 function paintNow(idx){
-  const t=(player&&player.getCurrentTime)?player.getCurrentTime():0;
-  const nextIdx = idx>=0 ? idx : rows.findIndex(r=>r.data && r.data.s > t);
-  if(nextIdx<0) return;
-  const r=rows[nextIdx];
-  $('nowTag').textContent = idx>=0 ? '▶ 지금 이 문장' : '다음 문장 미리보기';
+  const t = (player && player.getCurrentTime) ? player.getCurrentTime() : 0;
+  const nextIdx = idx >= 0 ? idx : rows.findIndex(r => r.data && r.data.s > t);
+  if(nextIdx < 0) return;
+  const r = rows[nextIdx];
+  $('nowTag').textContent = idx >= 0 ? '▶ 지금 이 문장' : '다음 문장 미리보기';
   $('nowJa').innerHTML = r.html;
   $('nowKo').textContent = r.data.ko;
 }
 function seekLine(i){
-  if(plainDone||!player) return;
-  const L=STUDY.lines[i];
+  if(plainDone || !player) return;
+  const L = STUDY.lines[i];
   try{ player.seekTo(L.s+0.01,true); player.playVideo(); }catch(e){ return; }
-  setLoop(loopIdx===i?null:i);
+  setLoop(loopIdx === i ? null : i);
 }
 function setLoop(i){
-  loopIdx=i;
-  rows.forEach(r=>r.el.classList.remove('looped'));
-  const b=$('btnLoop');
-  if(i==null){ b.textContent='🔁 루프 OFF'; b.classList.remove('on'); }
+  loopIdx = i;
+  rows.forEach(r => r.el.classList.remove('looped'));
+  const b = $('btnLoop');
+  if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
   else{
-    b.textContent='🔁 루프 ON ('+fmt(STUDY.lines[i].s)+')'; b.classList.add('on');
+    b.textContent = '루프 ON · ' + fmt(STUDY.lines[i].s); b.classList.add('on');
     rows[i].el.classList.add('looped');
-    try{ player.setPlaybackRate(0.75); }catch(e){}
-    $('rate').value='0.75';
+    setRate(0.75, true);
   }
 }
 
+// ---------- 진행바 클릭 이동 ----------
+$('pbar').addEventListener('click', e => {
+  if(plainDone || !player) return;
+  let dur = 0; try{ dur = player.getDuration(); }catch(err){}
+  if(!dur) return;
+  const r = $('pbar').getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  try{ player.seekTo(frac * dur, true); }catch(err){}
+});
+
 // ---------- 컨트롤 ----------
-$('rate').addEventListener('change',e=>{ if(player&&!plainDone){ try{player.setPlaybackRate(parseFloat(e.target.value));}catch(err){} } });
-$('btnLoop').addEventListener('click',()=>{
+$('btnLoop').addEventListener('click', () => {
   if(plainDone) return;
-  if(loopIdx==null){
+  if(loopIdx == null){
     // 지금 재생 위치의 줄을 루프
-    let t=0; try{ t=player?player.getCurrentTime():0; }catch(e){}
-    let idx=0;
-    for(let i=0;i<STUDY.lines.length;i++){ if(t>=STUDY.lines[i].s-0.5){ idx=i; } }
+    let t = 0; try{ t = player ? player.getCurrentTime() : 0; }catch(e){}
+    let idx = 0;
+    for(let i=0;i<STUDY.lines.length;i++){ if(t >= STUDY.lines[i].s-0.5){ idx = i; } }
     setLoop(idx);
   } else setLoop(null);
 });
-$('btnTR').addEventListener('click',()=>{
+$('btnTR').addEventListener('click', () => {
   document.body.classList.toggle('noko');
-  const on=!document.body.classList.contains('noko');
-  $('btnTR').textContent=on?'🇰🇷 해설 ON':'🇰🇷 해설 OFF';
-  $('btnTR').classList.toggle('on',!on);
+  const on = !document.body.classList.contains('noko');
+  $('btnTR').textContent = on ? '해설 ON' : '해설 OFF';
+  $('btnTR').classList.toggle('on', on);
+  localStorage.setItem('ns_noko', on ? '0' : '1');
+});
+// 설정 복원 (해설 ON/OFF)
+if(localStorage.getItem('ns_noko') === '1'){
+  document.body.classList.add('noko');
+  $('btnTR').textContent = '해설 OFF';
+  $('btnTR').classList.remove('on');
+}
+
+// ---------- 키보드 (데스크톱) ----------
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement || {}).tagName || '';
+  if(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(tag)) return;
+  if(plainDone || !player) return;
+  if(e.code === 'Space'){ e.preventDefault(); try{ playing ? player.pauseVideo() : player.playVideo(); }catch(err){} }
+  else if(e.code === 'ArrowRight'){ try{ player.seekTo(player.getCurrentTime()+5, true); }catch(err){} }
+  else if(e.code === 'ArrowLeft'){ try{ player.seekTo(Math.max(0, player.getCurrentTime()-5), true); }catch(err){} }
 });
 
 buildRows();
