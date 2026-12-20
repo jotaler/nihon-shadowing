@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVアニメ『ペンと手錠と事実婚』2027年1月9日(土)より放送開始！｜メインPV · 닛폰 쉐도잉</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161a22; --card:#1d2330; --card2:#232b3b;
+    --tx:#e9ecf3; --mut:#8b93a7; --acc:#8b7cff; --acc2:#39d0d8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 18px;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid #262d3a}
+  .logo{font-weight:800;font-size:17px;white-space:nowrap}
+  .logo small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
+  .vtitle{flex:1;min-width:180px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vtitle a{color:var(--mut)}
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button,select{background:var(--card);color:var(--tx);border:1px solid #313a4d;border-radius:9px;
+    padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover,select:hover{background:var(--card2)}
+  button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ns{margin:12px 18px;padding:12px 14px;background:#3a2c14;border:1px solid #7a5b1e;border-radius:10px;
+    font-size:13px;line-height:1.6;color:#ffd98a}
+  main{display:flex;gap:16px;padding:16px 18px;max-width:1280px;margin:0 auto;align-items:flex-start}
+  #left{flex:1.15;min-width:340px;position:sticky;top:64px}
+  #right{flex:1;min-width:320px;max-height:calc(100vh - 90px);overflow-y:auto;
+    background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:10px}
+  #player{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  #origlink{margin-top:10px}
+  #origlink a{display:inline-block;background:var(--card);border:1px solid #313a4d;border-radius:9px;
+    padding:7px 12px;font-size:13px;color:var(--tx);text-decoration:none}
+  #now{margin-top:12px;background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:16px 18px;min-height:110px}
+  #now .tag{font-size:11px;color:var(--acc2);letter-spacing:.06em;margin-bottom:6px}
+  #now .ja{font-size:24px;line-height:1.8;font-weight:600}
+  #now .ko{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+  #now .hint{font-size:12px;color:var(--mut);margin-top:10px}
+  #status{font-size:12px;color:var(--mut);padding:6px 8px 10px}
+  .line{padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+  .line:hover{background:var(--card)}
+  .line.active{background:var(--card2);border-color:var(--acc)}
+  .line.looped{border-color:var(--acc2)}
+  .line .meta{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+  .line .ts{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+  .line .ja{font-size:17px;line-height:1.9}
+  .line .ko{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+  body.noko .ko{display:none}
+  .yomi{color:var(--acc2);font-size:.78em;font-weight:400}
+  @media (max-width:860px){
+    main{flex-direction:column}
+    #left{position:static;width:100%}
+    #right{width:100%;max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎌 닛폰 쉐도잉<small>한자+히라가나+한국어 병행</small></div>
+  <div class="vtitle" id="vtitle"></div>
+  <div class="ctrl">
+    <select id="rate" title="재생 속도">
+      <option value="0.5">속도 0.5×</option>
+      <option value="0.75">속도 0.75×</option>
+      <option value="1" selected>속도 1×</option>
+    </select>
+    <button id="btnLoop" title="현재 줄 무한 반복">🔁 루프 OFF</button>
+    <button id="btnTR" title="한국어 해설 숨기기/보이기">🇰🇷 해설 ON</button>
+  </div>
+</header>
+<noscript><div class="ns">⚠️ 재생·반복 기능은 자바스크립트가 필요해요. 파일 미리보기로 여신 경우, 링크를 <b>사파리</b>에서 열어주세요. 자막·히라가나·해석은 아래 목록에 다 들어 있어요.</div></noscript>
+<main>
+  <section id="left">
+    <div id="player"></div>
+    <div id="origlink"><a id="olink" href="https://www.youtube.com/watch?v=pLuS4_5FziQ" target="_blank" rel="noopener">▶ 원본 영상에서 재생 ↗</a></div>
+    <div id="now">
+      <div class="tag" id="nowTag">준비 중…</div>
+      <div class="ja" id="nowJa"></div>
+      <div class="ko" id="nowKo"></div>
+      <div class="hint">줄을 클릭하면 그 부분만 🔁 반복 + 속도가 0.75×로 바뀌며 쉐도잉에 좋아요.</div>
+    </div>
+  </section>
+  <section id="right">
+    <div id="status">자막 목록</div>
+    <div id="lines">
+<div class="line" data-i="0"><div class="meta"><span class="ts">00:04</span></div><div class="ja">こんな事件<span class="yomi">(じけん)</span>ばっかり担当<span class="yomi">(たんとう)</span>してたら病み<span class="yomi">(やみ)</span>ます</div><div class="ko">이런 사건만 담당하면 병</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="ts">00:06</span></div><div class="ja">よね。</div><div class="ko">그래.</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="ts">00:07</span></div><div class="ja">君<span class="yomi">(きみ)</span>はここで怪しい<span class="yomi">(あやしい)</span>人<span class="yomi">(ひと)</span>を見<span class="yomi">(み)</span>なかったかい。</div><div class="ko">너는 여기에서 수상한 사람을 보지 않았을까.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="ts">00:11</span></div><div class="ja">密談<span class="yomi">(みつだん)</span>。</div><div class="ko">밀담.</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="ts">00:47</span></div><div class="ja">ちょっと待て<span class="yomi">(まて)</span>、内<span class="yomi">(うち)</span>梨<span class="yomi">(なし)</span>君<span class="yomi">(くん)</span>。</div><div class="ko">조금 기다려, 우치나시 군.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="ts">00:54</span></div><div class="ja">俺<span class="yomi">(おれ)</span>はむしろ事件<span class="yomi">(じけん)</span>のことを考え<span class="yomi">(かんがえ)</span>ていないと</div><div class="ko">나는 오히려 사건에 대해 생각하지 않는다.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="ts">00:57</span></div><div class="ja">落ち着か<span class="yomi">(おちつか)</span>ない。事件<span class="yomi">(じけん)</span>が伴侶<span class="yomi">(はんりょ)</span>だからな。</div><div class="ko">침착하지 않는다. 사건이 반려이니까.</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="ts">01:00</span></div><div class="ja">真顔<span class="yomi">(まがお)</span>でそんなこと言う<span class="yomi">(いう)</span>人<span class="yomi">(ひと)</span>がいるなんて。</div><div class="ko">진정한 얼굴로 그런 말하는 사람이 있다니.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="ts">01:02</span></div><div class="ja">なんだこの落書き<span class="yomi">(らくがき)</span>。</div><div class="ko">뭐야 이 낙서.</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="ts">01:05</span></div><div class="ja">あの切り<span class="yomi">(きり)</span>雨<span class="yomi">(う)</span>[音楽<span class="yomi">(おんがく)</span>]警部補<span class="yomi">(けいぶほ)</span>がタジタジに。</div><div class="ko">그 빗소리 [음악] 경부보가 타지타지에.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="ts">01:08</span></div><div class="ja">ぜひ私<span class="yomi">(わたし)</span>を1番<span class="yomi">(ばん)</span>弟子<span class="yomi">(でし)</span>にしてください。</div><div class="ko">꼭 나를 1번 제자로 해 주세요.</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="ts">01:11</span></div><div class="ja">ああ、そうだな。</div><div class="ko">아, 맞아.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="ts">01:13</span></div><div class="ja">俺<span class="yomi">(おれ)</span>は刑事<span class="yomi">(けいじ)</span>だ。</div><div class="ko">나는 형사다.</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="ts">01:14</span></div><div class="ja">例え<span class="yomi">(たとえ)</span>社会<span class="yomi">(しゃかい)</span>的<span class="yomi">(てき)</span>に終わろ<span class="yomi">(おわろ)</span>うと</div><div class="ko">비록 사회적으로 끝내자.</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="ts">01:17</span></div><div class="ja">命<span class="yomi">(いのち)</span>に勝る<span class="yomi">(まさる)</span>ものなし。</div><div class="ko">생명을 이기는 것 없음.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="ts">01:28</span></div><div class="ja">驚い<span class="yomi">(おどろい)</span>てくれる第<span class="yomi">(だい)</span>3者<span class="yomi">(しゃ)</span>の反応<span class="yomi">(はんのう)</span>がないと</div><div class="ko">놀라게 하는 제3자의 반응이 없으면</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="ts">01:31</span></div><div class="ja">謎<span class="yomi">(なぞ)</span>を解い<span class="yomi">(とい)</span>ても何やら<span class="yomi">(なにやら)</span>心許ない<span class="yomi">(こころもとない)</span>な。</div><div class="ko">수수께끼를 풀어도 아무래도 허락하지 마.</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="ts">01:36</span></div><div class="ja">うん。ありがとう。</div><div class="ko">그래. 감사합니다.</div></div>
+    </div>
+  </section>
+</main>
+
+<script>window.STUDY = {"vid": "pLuS4_5FziQ", "title": "TVアニメ『ペンと手錠と事実婚』2027年1月9日(土)より放送開始！｜メインPV", "lines": [{"s": 4.1, "e": 7.8, "ja": "こんな事件ばっかり担当してたら病みます", "ko": "이런 사건만 담당하면 병"}, {"s": 6.5, "e": 11.4, "ja": "よね。", "ko": "그래."}, {"s": 7.8, "e": 14.0, "ja": "君はここで怪しい人を見なかったかい。", "ko": "너는 여기에서 수상한 사람을 보지 않았을까."}, {"s": 11.4, "e": 14.0, "ja": "密談。", "ko": "밀담."}, {"s": 47.8, "e": 50.9, "ja": "ちょっと待て、内梨君。", "ko": "조금 기다려, 우치나시 군."}, {"s": 54.2, "e": 60.3, "ja": "俺はむしろ事件のことを考えていないと", "ko": "나는 오히려 사건에 대해 생각하지 않는다."}, {"s": 57.0, "e": 62.7, "ja": "落ち着かない。事件が伴侶だからな。", "ko": "침착하지 않는다. 사건이 반려이니까."}, {"s": 60.3, "e": 65.4, "ja": "真顔でそんなこと言う人がいるなんて。", "ko": "진정한 얼굴로 그런 말하는 사람이 있다니."}, {"s": 62.7, "e": 68.4, "ja": "なんだこの落書き。", "ko": "뭐야 이 낙서."}, {"s": 65.4, "e": 71.6, "ja": "あの切り雨[音楽]警部補がタジタジに。", "ko": "그 빗소리 [음악] 경부보가 타지타지에."}, {"s": 68.4, "e": 72.4, "ja": "ぜひ私を1番弟子にしてください。", "ko": "꼭 나를 1번 제자로 해 주세요."}, {"s": 71.6, "e": 74.7, "ja": "ああ、そうだな。", "ko": "아, 맞아."}, {"s": 73.4, "e": 77.1, "ja": "俺は刑事だ。", "ko": "나는 형사다."}, {"s": 74.7, "e": 79.25, "ja": "例え社会的に終わろうと", "ko": "비록 사회적으로 끝내자."}, {"s": 77.1, "e": 81.27, "ja": "命に勝るものなし。", "ko": "생명을 이기는 것 없음."}, {"s": 88.5, "e": 96.2, "ja": "驚いてくれる第3者の反応がないと", "ko": "놀라게 하는 제3자의 반응이 없으면"}, {"s": 91.6, "e": 96.2, "ja": "謎を解いても何やら心許ないな。", "ko": "수수께끼를 풀어도 아무래도 허락하지 마."}, {"s": 96.6, "e": 99.9, "ja": "うん。ありがとう。", "ko": "그래. 감사합니다."}]};</script>
+<script>
+const STUDY = window.STUDY;
+const $ = id => document.getElementById(id);
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let player=null, rows=[], active=-1, loopIdx=null, playing=false;
+let readyFired=false, plainDone=false;
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(t){t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+
+// ---------- 자막 행 (정적 HTML로 이미 렌더됨 — JS는 상호작용만 담당) ----------
+function buildRows(){
+  rows=[...document.querySelectorAll('.line')].map((el,i)=>({
+    el, jaEl:el.querySelector('.ja'), html:el.querySelector('.ja').innerHTML,
+    data:STUDY.lines[i]
+  }));
+  rows.forEach((r,i)=>r.el.addEventListener('click',()=>seekLine(i)));
+  $('vtitle').innerHTML=esc(STUDY.title)+' · <a href="https://www.youtube.com/watch?v='+STUDY.vid+'" target="_blank">원본 영상 ↗</a>';
+  $('status').textContent='자막 '+rows.length+'줄 · 한자+히라가나+해석 완료 · 줄 클릭 → 그 구간 반복';
+}
+
+// ---------- 플레이어 ----------
+function loadYT(){
+  const tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    try{
+      player=new YT.Player('player',{
+        videoId:STUDY.vid,
+        playerVars:{rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
+        events:{onReady:onReady,onStateChange:onState,onError:onErr}
+      });
+    }catch(e){ plainEmbed('플레이어 초기화 실패'); return; }
+  };
+  // 어떤 이유로든 API가 준비되지 않으면 10초 후 단순 embed로 전환 (아이폰 포함)
+  setTimeout(()=>{ if(!readyFired&&!plainDone) plainEmbed(isIOS?'iPhone에서는 API 재생이 제한될 수 있어요':'플레이어가 10초간 응답 없음'); },10000);
+}
+function plainEmbed(reason){
+  if(plainDone) return;
+  plainDone=true;
+  const iv=document.createElement('iframe');
+  iv.src='https://www.youtube.com/embed/'+STUDY.vid+'?playsinline=1&rel=0&modestbranding=1';
+  iv.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iv.allowFullscreen=true;
+  iv.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000';
+  const ph=document.getElementById('player');
+  if(ph) ph.replaceWith(iv);
+  $('nowTag').textContent='ℹ️ 단순 재생 모드'+(reason?' — '+reason:'');
+  $('nowKo').textContent='위 플레이어에서 재생은 되지만 반복·속도 조절·자동 동기화는 꺼집니다. 자막 학습(한자+히라가나+해석)은 그대로 사용 가능. 그래도 안 되면 "원본 영상에서 재생"을 눌러주세요.';
+}
+function onErr(e){
+  const msgs={2:'잘못된 영상 ID',5:'HTML5 재생 오류',100:'영상을 찾을 수 없거나 비공개',
+    101:'이 영상은 외부 사이트 삽입이 차단되었어요',150:'이 영상은 외부 사이트 삽입이 차단되었어요',
+    153:'플레이어 구성 오류'};
+  plainEmbed(msgs[e.data]||('오류 '+e.data));
+}
+function onReady(){
+  readyFired=true;
+  setInterval(tick,200);
+  try{ player.setPlaybackRate(parseFloat($('rate').value)); }catch(e){}
+  paintNow(active);
+}
+function onState(e){ playing = (e.data===YT.PlayerState.PLAYING); }
+function tick(){
+  if(plainDone||!player||!player.getCurrentTime) return;
+  let t; try{ t=player.getCurrentTime(); }catch(e){ return; }
+  // 루프: 선택 줄 구간 밖으로 벗어나면 다시 시작
+  if(loopIdx!=null){
+    const L=STUDY.lines[loopIdx];
+    if(t>=L.e-0.03 || t<L.s-0.5){ try{player.seekTo(L.s+0.01,true);player.playVideo();}catch(e){} }
+  }
+  // 현재 줄 찾기
+  let idx=-1;
+  for(let i=0;i<STUDY.lines.length;i++){
+    const L=STUDY.lines[i];
+    if(t>=L.s-0.2 && t<L.e+0.3){ idx=i; break; }
+    if(t<L.s-0.2){ idx=i-1; break; } // 사이 구간: 마지막 줄 유지
+  }
+  if(idx!==active){ setActive(idx); }
+}
+function setActive(idx){
+  if(active>=0&&rows[active]) rows[active].el.classList.remove('active');
+  active=idx;
+  if(idx>=0&&rows[idx]){
+    rows[idx].el.classList.add('active');
+    if(playing) rows[idx].el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  paintNow(idx);
+}
+function paintNow(idx){
+  const t=(player&&player.getCurrentTime)?player.getCurrentTime():0;
+  const nextIdx = idx>=0 ? idx : rows.findIndex(r=>r.data && r.data.s > t);
+  if(nextIdx<0) return;
+  const r=rows[nextIdx];
+  $('nowTag').textContent = idx>=0 ? '▶ 지금 이 문장' : '다음 문장 미리보기';
+  $('nowJa').innerHTML = r.html;
+  $('nowKo').textContent = r.data.ko;
+}
+function seekLine(i){
+  if(plainDone||!player) return;
+  const L=STUDY.lines[i];
+  try{ player.seekTo(L.s+0.01,true); player.playVideo(); }catch(e){ return; }
+  setLoop(loopIdx===i?null:i);
+}
+function setLoop(i){
+  loopIdx=i;
+  rows.forEach(r=>r.el.classList.remove('looped'));
+  const b=$('btnLoop');
+  if(i==null){ b.textContent='🔁 루프 OFF'; b.classList.remove('on'); }
+  else{
+    b.textContent='🔁 루프 ON ('+fmt(STUDY.lines[i].s)+')'; b.classList.add('on');
+    rows[i].el.classList.add('looped');
+    try{ player.setPlaybackRate(0.75); }catch(e){}
+    $('rate').value='0.75';
+  }
+}
+
+// ---------- 컨트롤 ----------
+$('rate').addEventListener('change',e=>{ if(player&&!plainDone){ try{player.setPlaybackRate(parseFloat(e.target.value));}catch(err){} } });
+$('btnLoop').addEventListener('click',()=>{
+  if(plainDone) return;
+  if(loopIdx==null){
+    // 지금 재생 위치의 줄을 루프
+    let t=0; try{ t=player?player.getCurrentTime():0; }catch(e){}
+    let idx=0;
+    for(let i=0;i<STUDY.lines.length;i++){ if(t>=STUDY.lines[i].s-0.5){ idx=i; } }
+    setLoop(idx);
+  } else setLoop(null);
+});
+$('btnTR').addEventListener('click',()=>{
+  document.body.classList.toggle('noko');
+  const on=!document.body.classList.contains('noko');
+  $('btnTR').textContent=on?'🇰🇷 해설 ON':'🇰🇷 해설 OFF';
+  $('btnTR').classList.toggle('on',!on);
+});
+
+buildRows();
+loadYT();
+</script>
+</body>
+</html>

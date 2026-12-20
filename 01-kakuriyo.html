@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVアニメ「かくりよの宿飯 弐」ティザーPV 🍁 2025年10月放送開始 · 닛폰 쉐도잉</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161a22; --card:#1d2330; --card2:#232b3b;
+    --tx:#e9ecf3; --mut:#8b93a7; --acc:#8b7cff; --acc2:#39d0d8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 18px;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid #262d3a}
+  .logo{font-weight:800;font-size:17px;white-space:nowrap}
+  .logo small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
+  .vtitle{flex:1;min-width:180px;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vtitle a{color:var(--mut)}
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button,select{background:var(--card);color:var(--tx);border:1px solid #313a4d;border-radius:9px;
+    padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover,select:hover{background:var(--card2)}
+  button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ns{margin:12px 18px;padding:12px 14px;background:#3a2c14;border:1px solid #7a5b1e;border-radius:10px;
+    font-size:13px;line-height:1.6;color:#ffd98a}
+  main{display:flex;gap:16px;padding:16px 18px;max-width:1280px;margin:0 auto;align-items:flex-start}
+  #left{flex:1.15;min-width:340px;position:sticky;top:64px}
+  #right{flex:1;min-width:320px;max-height:calc(100vh - 90px);overflow-y:auto;
+    background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:10px}
+  #player{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  #origlink{margin-top:10px}
+  #origlink a{display:inline-block;background:var(--card);border:1px solid #313a4d;border-radius:9px;
+    padding:7px 12px;font-size:13px;color:var(--tx);text-decoration:none}
+  #now{margin-top:12px;background:var(--panel);border:1px solid #232a37;border-radius:14px;padding:16px 18px;min-height:110px}
+  #now .tag{font-size:11px;color:var(--acc2);letter-spacing:.06em;margin-bottom:6px}
+  #now .ja{font-size:24px;line-height:1.8;font-weight:600}
+  #now .ko{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+  #now .hint{font-size:12px;color:var(--mut);margin-top:10px}
+  #status{font-size:12px;color:var(--mut);padding:6px 8px 10px}
+  .line{padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+  .line:hover{background:var(--card)}
+  .line.active{background:var(--card2);border-color:var(--acc)}
+  .line.looped{border-color:var(--acc2)}
+  .line .meta{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+  .line .ts{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+  .line .ja{font-size:17px;line-height:1.9}
+  .line .ko{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+  body.noko .ko{display:none}
+  .yomi{color:var(--acc2);font-size:.78em;font-weight:400}
+  @media (max-width:860px){
+    main{flex-direction:column}
+    #left{position:static;width:100%}
+    #right{width:100%;max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎌 닛폰 쉐도잉<small>한자+히라가나+한국어 병행</small></div>
+  <div class="vtitle" id="vtitle"></div>
+  <div class="ctrl">
+    <select id="rate" title="재생 속도">
+      <option value="0.5">속도 0.5×</option>
+      <option value="0.75">속도 0.75×</option>
+      <option value="1" selected>속도 1×</option>
+    </select>
+    <button id="btnLoop" title="현재 줄 무한 반복">🔁 루프 OFF</button>
+    <button id="btnTR" title="한국어 해설 숨기기/보이기">🇰🇷 해설 ON</button>
+  </div>
+</header>
+<noscript><div class="ns">⚠️ 재생·반복 기능은 자바스크립트가 필요해요. 파일 미리보기로 여신 경우, 링크를 <b>사파리</b>에서 열어주세요. 자막·히라가나·해석은 아래 목록에 다 들어 있어요.</div></noscript>
+<main>
+  <section id="left">
+    <div id="player"></div>
+    <div id="origlink"><a id="olink" href="https://www.youtube.com/watch?v=7xPDmgYbYF4" target="_blank" rel="noopener">▶ 원본 영상에서 재생 ↗</a></div>
+    <div id="now">
+      <div class="tag" id="nowTag">준비 중…</div>
+      <div class="ja" id="nowJa"></div>
+      <div class="ko" id="nowKo"></div>
+      <div class="hint">줄을 클릭하면 그 부분만 🔁 반복 + 속도가 0.75×로 바뀌며 쉐도잉에 좋아요.</div>
+    </div>
+  </section>
+  <section id="right">
+    <div id="status">자막 목록</div>
+    <div id="lines">
+<div class="line" data-i="0"><div class="meta"><span class="ts">00:04</span></div><div class="ja">その鬼<span class="yomi">(おに)</span>と初めて<span class="yomi">(はじめて)</span>会っ<span class="yomi">(あっ)</span>たのは、満開<span class="yomi">(まんかい)</span>の桜<span class="yomi">(さくら)</span>の木<span class="yomi">(き)</span>の下<span class="yomi">(した)</span>だった。</div><div class="ko">그 귀신과 처음 만난 것은 만개한 벚꽃나무 아래였다.</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="ts">00:13</span></div><div class="ja">私<span class="yomi">(わたし)</span>を隠<span class="yomi">(こも)</span>世<span class="yomi">(よ)</span>の宿<span class="yomi">(やど)</span>、天神<span class="yomi">(てんじん)</span>屋<span class="yomi">(や)</span>へとさらい……</div><div class="ko">나를 은세의 숙소, 텐진야에 빠뜨려…</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="ts">00:17</span></div><div class="ja">あろうことか</div><div class="ko">무엇인가?</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="ts">00:18</span></div><div class="ja">祖父<span class="yomi">(そふ)</span>の借金<span class="yomi">(しゃっきん)</span>のかたとして、私<span class="yomi">(わたし)</span>を花嫁<span class="yomi">(はなよめ)</span>にすると言っ<span class="yomi">(いっ)</span>た</div><div class="ko">할아버지의 빚으로 날 신부로 했다고</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="ts">00:25</span></div><div class="ja">結婚<span class="yomi">(けっこん)</span>なんていやよ！</div><div class="ko">결혼은 아니야!</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="ts">00:27</span></div><div class="ja">おじいちゃんの借金<span class="yomi">(しゃっきん)</span>、私<span class="yomi">(わたし)</span>が働い<span class="yomi">(はたらい)</span>て返す<span class="yomi">(かえす)</span>わ！</div><div class="ko">할아버지의 빚, 내가 일하고 돌아올거야!</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="ts">00:30</span></div><div class="ja">《その運命<span class="yomi">(うんめい)</span>に、自ら<span class="yomi">(みずから)</span>の意思<span class="yomi">(いし)</span>で抗う<span class="yomi">(あらがう)</span>。》</div><div class="ko">《그 운명에 스스로의 의사로 저항한다. &gt;&gt;</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="ts">00:33</span></div><div class="ja">こうして食事<span class="yomi">(しょくじ)</span>処<span class="yomi">(しょ)</span>「夕<span class="yomi">(ゆう)</span>がお」を開き<span class="yomi">(ひらき)</span></div><div class="ko">따라서 식당 "석양"을 엽니 다.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="ts">00:38</span></div><div class="ja">隠<span class="yomi">(こも)</span>世<span class="yomi">(よ)</span>での暮らし<span class="yomi">(くらし)</span>が始まっ<span class="yomi">(はじまっ)</span>て――</div><div class="ko">은세에서의 생활이 시작되어――</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="ts">00:42</span></div><div class="ja">いろいろな事<span class="yomi">(こと)</span>があったけど</div><div class="ko">여러 가지 일이 있었지만</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="ts">00:45</span></div><div class="ja">料理<span class="yomi">(りょうり)</span>に込め<span class="yomi">(こめ)</span>た想い<span class="yomi">(おもい)</span>が</div><div class="ko">요리에 담은 마음이</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="ts">00:47</span></div><div class="ja">私<span class="yomi">(わたし)</span>とあやかしたちを繋ぎ<span class="yomi">(つなぎ)</span>合わせ<span class="yomi">(あわせ)</span>てくれました</div><div class="ko">나와 아야카시를 함께 줬다.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="ts">00:50</span></div><div class="ja">《――働い<span class="yomi">(はたらい)</span>て、返す<span class="yomi">(かえす)</span>。あの日<span class="yomi">(ひ)</span>交わし<span class="yomi">(かわし)</span>た“約束<span class="yomi">(やくそく)</span>”は、やがてかけがえのない“居場所<span class="yomi">(いばしょ)</span>”へ》</div><div class="ko">《――일하고, 돌려준다. 그 날 교제한 “약속”은, 결국 바꿀 수 없는 “거처”에 &gt;&gt;</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="ts">00:55</span></div><div class="ja">あれから季節<span class="yomi">(きせつ)</span>は移ろい<span class="yomi">(うつろい)</span>いまでは</div><div class="ko">그때부터 계절은 옮겨도 좋을 때까지</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="ts">01:00</span></div><div class="ja">私<span class="yomi">(わたし)</span>を支え<span class="yomi">(ささえ)</span>てくれる仲間<span class="yomi">(なかま)</span>もいます</div><div class="ko">나를 지원하는 친구도 있습니다.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="ts">01:03</span></div><div class="ja">葵<span class="yomi">(あおい)</span>さん！葵<span class="yomi">(あおい)</span>～！葵<span class="yomi">(あおい)</span>ちゃん！</div><div class="ko">아오이 씨! 아오이~! 아오이 찬!</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="ts">01:05</span></div><div class="ja">葵<span class="yomi">(あおい)</span>しゃ～ん葵<span class="yomi">(あおい)</span>さま！</div><div class="ko">아오이샤~응 아오이님!</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="ts">01:10</span></div><div class="ja">私<span class="yomi">(わたし)</span>にとって、ここは大切<span class="yomi">(たいせつ)</span>な居場所<span class="yomi">(いばしょ)</span></div><div class="ko">나를 위해, 여기는 소중한 장소</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="ts">01:16</span></div><div class="ja">お帰り<span class="yomi">(かえり)</span>、葵<span class="yomi">(あおい)</span>ただいま！</div><div class="ko">귀가, 아오이 지금!</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="ts">01:23</span></div><div class="ja">「かくりよの宿<span class="yomi">(やど)</span>飯<span class="yomi">(めし)</span> 弐」</div><div class="ko">「카쿠리요노 여관 弐」</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="ts">01:25</span></div><div class="ja">2025年<span class="yomi">(ねん)</span>10月<span class="yomi">(つき)</span>、放送<span class="yomi">(ほうそう)</span>開始<span class="yomi">(かいし)</span>！</div><div class="ko">2025년 10월 방송 개시!</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="ts">01:29</span></div><div class="ja">さぁ、おもてなしの時間<span class="yomi">(じかん)</span>よ！</div><div class="ko">자, 환대 시간이야!</div></div>
+    </div>
+  </section>
+</main>
+
+<script>window.STUDY = {"vid": "7xPDmgYbYF4", "title": "TVアニメ「かくりよの宿飯 弐」ティザーPV 🍁 2025年10月放送開始", "lines": [{"s": 4.64, "e": 9.6, "ja": "その鬼と初めて会ったのは、満開の桜の木の下だった。", "ko": "그 귀신과 처음 만난 것은 만개한 벚꽃나무 아래였다."}, {"s": 13.04, "e": 16.75, "ja": "私を隠世の宿、天神屋へとさらい……", "ko": "나를 은세의 숙소, 텐진야에 빠뜨려…"}, {"s": 17.25, "e": 18.75, "ja": "あろうことか", "ko": "무엇인가?"}, {"s": 18.75, "e": 23.41, "ja": "祖父の借金のかたとして、私を花嫁にすると言った", "ko": "할아버지의 빚으로 날 신부로 했다고"}, {"s": 25.06, "e": 27.15, "ja": "結婚なんていやよ！", "ko": "결혼은 아니야!"}, {"s": 27.15, "e": 30.0, "ja": "おじいちゃんの借金、私が働いて返すわ！", "ko": "할아버지의 빚, 내가 일하고 돌아올거야!"}, {"s": 30.0, "e": 32.74, "ja": "《その運命に、自らの意思で抗う。》", "ko": "《그 운명에 스스로의 의사로 저항한다. >>"}, {"s": 33.94, "e": 37.98, "ja": "こうして食事処「夕がお」を開き", "ko": "따라서 식당 \"석양\"을 엽니 다."}, {"s": 38.24, "e": 40.24, "ja": "隠世での暮らしが始まって――", "ko": "은세에서의 생활이 시작되어――"}, {"s": 42.52, "e": 44.73, "ja": "いろいろな事があったけど", "ko": "여러 가지 일이 있었지만"}, {"s": 45.07, "e": 47.12, "ja": "料理に込めた想いが", "ko": "요리에 담은 마음이"}, {"s": 47.12, "e": 50.0, "ja": "私とあやかしたちを繋ぎ合わせてくれました", "ko": "나와 아야카시를 함께 줬다."}, {"s": 50.87, "e": 55.18, "ja": "《――働いて、返す。あの日交わした“約束”は、やがてかけがえのない“居場所”へ》", "ko": "《――일하고, 돌려준다. 그 날 교제한 “약속”은, 결국 바꿀 수 없는 “거처”에 >>"}, {"s": 55.96, "e": 59.75, "ja": "あれから季節は移ろいいまでは", "ko": "그때부터 계절은 옮겨도 좋을 때까지"}, {"s": 60.04, "e": 62.04, "ja": "私を支えてくれる仲間もいます", "ko": "나를 지원하는 친구도 있습니다."}, {"s": 63.12, "e": 65.77, "ja": "葵さん！葵～！葵ちゃん！", "ko": "아오이 씨! 아오이~! 아오이 찬!"}, {"s": 65.77, "e": 68.52, "ja": "葵しゃ～ん葵さま！", "ko": "아오이샤~응 아오이님!"}, {"s": 70.56, "e": 74.0, "ja": "私にとって、ここは大切な居場所", "ko": "나를 위해, 여기는 소중한 장소"}, {"s": 76.44, "e": 80.64, "ja": "お帰り、葵ただいま！", "ko": "귀가, 아오이 지금!"}, {"s": 83.16, "e": 85.46, "ja": "「かくりよの宿飯 弐」", "ko": "「카쿠리요노 여관 弐」"}, {"s": 85.46, "e": 88.15, "ja": "2025年10月、放送開始！", "ko": "2025년 10월 방송 개시!"}, {"s": 89.12, "e": 91.84, "ja": "さぁ、おもてなしの時間よ！", "ko": "자, 환대 시간이야!"}]};</script>
+<script>
+const STUDY = window.STUDY;
+const $ = id => document.getElementById(id);
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let player=null, rows=[], active=-1, loopIdx=null, playing=false;
+let readyFired=false, plainDone=false;
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(t){t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+
+// ---------- 자막 행 (정적 HTML로 이미 렌더됨 — JS는 상호작용만 담당) ----------
+function buildRows(){
+  rows=[...document.querySelectorAll('.line')].map((el,i)=>({
+    el, jaEl:el.querySelector('.ja'), html:el.querySelector('.ja').innerHTML,
+    data:STUDY.lines[i]
+  }));
+  rows.forEach((r,i)=>r.el.addEventListener('click',()=>seekLine(i)));
+  $('vtitle').innerHTML=esc(STUDY.title)+' · <a href="https://www.youtube.com/watch?v='+STUDY.vid+'" target="_blank">원본 영상 ↗</a>';
+  $('status').textContent='자막 '+rows.length+'줄 · 한자+히라가나+해석 완료 · 줄 클릭 → 그 구간 반복';
+}
+
+// ---------- 플레이어 ----------
+function loadYT(){
+  const tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    try{
+      player=new YT.Player('player',{
+        videoId:STUDY.vid,
+        playerVars:{rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
+        events:{onReady:onReady,onStateChange:onState,onError:onErr}
+      });
+    }catch(e){ plainEmbed('플레이어 초기화 실패'); return; }
+  };
+  // 어떤 이유로든 API가 준비되지 않으면 10초 후 단순 embed로 전환 (아이폰 포함)
+  setTimeout(()=>{ if(!readyFired&&!plainDone) plainEmbed(isIOS?'iPhone에서는 API 재생이 제한될 수 있어요':'플레이어가 10초간 응답 없음'); },10000);
+}
+function plainEmbed(reason){
+  if(plainDone) return;
+  plainDone=true;
+  const iv=document.createElement('iframe');
+  iv.src='https://www.youtube.com/embed/'+STUDY.vid+'?playsinline=1&rel=0&modestbranding=1';
+  iv.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iv.allowFullscreen=true;
+  iv.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000';
+  const ph=document.getElementById('player');
+  if(ph) ph.replaceWith(iv);
+  $('nowTag').textContent='ℹ️ 단순 재생 모드'+(reason?' — '+reason:'');
+  $('nowKo').textContent='위 플레이어에서 재생은 되지만 반복·속도 조절·자동 동기화는 꺼집니다. 자막 학습(한자+히라가나+해석)은 그대로 사용 가능. 그래도 안 되면 "원본 영상에서 재생"을 눌러주세요.';
+}
+function onErr(e){
+  const msgs={2:'잘못된 영상 ID',5:'HTML5 재생 오류',100:'영상을 찾을 수 없거나 비공개',
+    101:'이 영상은 외부 사이트 삽입이 차단되었어요',150:'이 영상은 외부 사이트 삽입이 차단되었어요',
+    153:'플레이어 구성 오류'};
+  plainEmbed(msgs[e.data]||('오류 '+e.data));
+}
+function onReady(){
+  readyFired=true;
+  setInterval(tick,200);
+  try{ player.setPlaybackRate(parseFloat($('rate').value)); }catch(e){}
+  paintNow(active);
+}
+function onState(e){ playing = (e.data===YT.PlayerState.PLAYING); }
+function tick(){
+  if(plainDone||!player||!player.getCurrentTime) return;
+  let t; try{ t=player.getCurrentTime(); }catch(e){ return; }
+  // 루프: 선택 줄 구간 밖으로 벗어나면 다시 시작
+  if(loopIdx!=null){
+    const L=STUDY.lines[loopIdx];
+    if(t>=L.e-0.03 || t<L.s-0.5){ try{player.seekTo(L.s+0.01,true);player.playVideo();}catch(e){} }
+  }
+  // 현재 줄 찾기
+  let idx=-1;
+  for(let i=0;i<STUDY.lines.length;i++){
+    const L=STUDY.lines[i];
+    if(t>=L.s-0.2 && t<L.e+0.3){ idx=i; break; }
+    if(t<L.s-0.2){ idx=i-1; break; } // 사이 구간: 마지막 줄 유지
+  }
+  if(idx!==active){ setActive(idx); }
+}
+function setActive(idx){
+  if(active>=0&&rows[active]) rows[active].el.classList.remove('active');
+  active=idx;
+  if(idx>=0&&rows[idx]){
+    rows[idx].el.classList.add('active');
+    if(playing) rows[idx].el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  paintNow(idx);
+}
+function paintNow(idx){
+  const t=(player&&player.getCurrentTime)?player.getCurrentTime():0;
+  const nextIdx = idx>=0 ? idx : rows.findIndex(r=>r.data && r.data.s > t);
+  if(nextIdx<0) return;
+  const r=rows[nextIdx];
+  $('nowTag').textContent = idx>=0 ? '▶ 지금 이 문장' : '다음 문장 미리보기';
+  $('nowJa').innerHTML = r.html;
+  $('nowKo').textContent = r.data.ko;
+}
+function seekLine(i){
+  if(plainDone||!player) return;
+  const L=STUDY.lines[i];
+  try{ player.seekTo(L.s+0.01,true); player.playVideo(); }catch(e){ return; }
+  setLoop(loopIdx===i?null:i);
+}
+function setLoop(i){
+  loopIdx=i;
+  rows.forEach(r=>r.el.classList.remove('looped'));
+  const b=$('btnLoop');
+  if(i==null){ b.textContent='🔁 루프 OFF'; b.classList.remove('on'); }
+  else{
+    b.textContent='🔁 루프 ON ('+fmt(STUDY.lines[i].s)+')'; b.classList.add('on');
+    rows[i].el.classList.add('looped');
+    try{ player.setPlaybackRate(0.75); }catch(e){}
+    $('rate').value='0.75';
+  }
+}
+
+// ---------- 컨트롤 ----------
+$('rate').addEventListener('change',e=>{ if(player&&!plainDone){ try{player.setPlaybackRate(parseFloat(e.target.value));}catch(err){} } });
+$('btnLoop').addEventListener('click',()=>{
+  if(plainDone) return;
+  if(loopIdx==null){
+    // 지금 재생 위치의 줄을 루프
+    let t=0; try{ t=player?player.getCurrentTime():0; }catch(e){}
+    let idx=0;
+    for(let i=0;i<STUDY.lines.length;i++){ if(t>=STUDY.lines[i].s-0.5){ idx=i; } }
+    setLoop(idx);
+  } else setLoop(null);
+});
+$('btnTR').addEventListener('click',()=>{
+  document.body.classList.toggle('noko');
+  const on=!document.body.classList.contains('noko');
+  $('btnTR').textContent=on?'🇰🇷 해설 ON':'🇰🇷 해설 OFF';
+  $('btnTR').classList.toggle('on',!on);
+});
+
+buildRows();
+loadYT();
+</script>
+</body>
+</html>

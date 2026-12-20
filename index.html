@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닛폰 쉐도잉 · 오늘의 학습</title>
+<style>
+  :root{--bg:#0e1116;--card:#1d2330;--tx:#e9ecf3;--mut:#8b93a7;--acc:#8b7cff;--acc2:#39d0d8}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  #box{max-width:560px;width:100%;padding:28px 22px;text-align:center}
+  .logo{font-size:26px;font-weight:800;margin-bottom:6px}
+  .date{color:var(--acc2);font-size:13px;margin-bottom:22px}
+  #msg{background:var(--card);border:1px solid #2a3242;border-radius:14px;padding:20px;
+    font-size:16px;line-height:1.7;margin-bottom:18px}
+  #msg b{color:var(--acc2)}
+  #list{display:flex;flex-direction:column;gap:8px}
+  #list a{display:block;background:var(--card);border:1px solid #2a3242;border-radius:10px;
+    padding:11px 14px;color:var(--mut);text-decoration:none;font-size:14px}
+  #list a.today{border-color:var(--acc);color:var(--tx);font-weight:600}
+  #list a:hover{border-color:var(--acc)}
+  .foot{margin-top:20px;color:var(--mut);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="box">
+  <div class="logo">🎌 닛폰 쉐도잉</div>
+  <div class="date" id="date"></div>
+  <div id="msg">오늘의 학습 페이지 여는 중…</div>
+  <div id="list"></div>
+  <div class="foot">매일 자정(KST)에 새 영상으로 바뀌어요.<br>아래 목록으로 다른 날 학습도 볼 수 있어요.</div>
+</div>
+<script>
+(function(){
+  var now = new Date();
+  var kst = new Date(now.getTime() + 9*3600*1000);
+  document.getElementById('date').textContent =
+    kst.getUTCFullYear() + '년 ' + (kst.getUTCMonth()+1) + '월 ' + kst.getUTCDate() + '일 · 오늘의 학습';
+  var day = Math.floor(kst.getTime() / 86400000); // KST 일 단위 회전
+  fetch('manifest.json?_=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(m){
+      var pages = m.pages || [];
+      if (!pages.length) throw new Error('empty pool');
+      var idx = ((day % pages.length) + pages.length) % pages.length;
+      document.getElementById('msg').innerHTML =
+        '▶ 오늘의 영상: <b>' + pages[idx].title + '</b><br>여는 중…';
+      document.getElementById('list').innerHTML = pages.map(function(p, i){
+        return '<a href="' + p.file + '"' + (i === idx ? ' class="today"' : '') + '>' +
+          (i === idx ? '▶ ' : '') + p.title + '</a>';
+      }).join('');
+      setTimeout(function(){ location.replace(pages[idx].file); }, 900);
+    })
+    .catch(function(){
+      document.getElementById('msg').textContent = '⚠️ 목록을 불러오지 못했어요. 새로고침해주세요.';
+    });
+})();
+</script>
+</body>
+</html>
