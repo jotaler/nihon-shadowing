@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-27",
  "pages": [
   {
    "file": "01-kakuriyo.html",
@@ -35,6 +35,11 @@
    "file": "07-sakamoto-s2-pv2.html",
    "title": "사카모토 데이즈 2기 메인 PV 2탄",
    "vid": "mBHmbRKY7LE"
+  },
+  {
+   "file": "08-kagurabachi-pv1.html",
+   "title": "카구라바치 1기 PV",
+   "vid": "MF_lIdbXEMc"
   }
  ]
 }
