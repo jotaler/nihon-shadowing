@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>TVアニメ『私をセンターにすると誓いますか？』｜【PV第１弾】 · 닛폰 쉐도잉</title>
+<style>
+  :root{
+    --bg0:#070a13; --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.09);
+    --panel:rgba(16,21,35,.72); --solid:#111726;
+    --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.18);
+    --tx:#eef1f8; --mut:#9aa3b8; --dim:#77809a;
+    --acc:#818cf8; --acc2:#22d3ee; --yomi:#7dd3fc;
+    --grad:linear-gradient(120deg,#818cf8 0%,#22d3ee 100%);
+    --grad-soft:linear-gradient(120deg,rgba(129,140,248,.14),rgba(34,211,238,.08));
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(1100px 700px at 12% -8%, rgba(129,140,248,.13), transparent 60%),
+      radial-gradient(900px 650px at 108% 108%, rgba(34,211,238,.09), transparent 55%),
+      var(--bg0);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 헤더 ---------- */
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+    padding:12px 20px;background:rgba(8,11,20,.78);
+    border-bottom:1px solid var(--border)}
+  /* 주의: 모바일에서는 헤더에 backdrop-filter 금지 — fixed 자식(.ctrl)의 containing block이
+     헤더로 바뀌어 하단 바가 헤더 위로 붙는 버그가 난다 */
+  @media (min-width:861px){
+    header{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+  }
+  header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(129,140,248,.45),rgba(34,211,238,.35),transparent)}
+  .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;
+    font-size:13px;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--border);background:var(--card);transition:.18s}
+  .backlink:hover{color:var(--tx);border-color:var(--border2);background:var(--card2)}
+  .logo{font-weight:800;font-size:16px;white-space:nowrap;letter-spacing:-.02em;line-height:1.25;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+    color:var(--dim);-webkit-text-fill-color:var(--dim)}
+  .vtitle{flex:1;min-width:140px;color:var(--dim);font-size:12.5px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .vtitle a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--dim)}
+  .vtitle a:hover{color:var(--tx)}
+
+  /* ---------- 컨트롤 ---------- */
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--border);
+    border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:700;
+    padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+  .seg button:hover{color:var(--tx)}
+  .seg button.on{background:var(--grad);color:#081018;box-shadow:0 2px 12px rgba(34,211,238,.3)}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);
+    color:var(--tx);border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:.18s;white-space:nowrap}
+  .pill:hover{border-color:var(--border2);background:var(--card2)}
+  #btnLoop.on{background:var(--grad);border-color:transparent;color:#081018;
+    animation:loopGlow 2.2s ease-in-out infinite}
+  @keyframes loopGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.35)}50%{box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+  #btnTR.on{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.4);color:var(--acc2)}
+
+  .ns{margin:14px 20px;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.7;
+    background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.28);color:#fde68a}
+
+  /* ---------- 레이아웃 ---------- */
+  main{display:flex;gap:18px;padding:18px 20px 48px;max-width:1240px;margin:0 auto;align-items:flex-start}
+  #left{flex:1.1;min-width:340px;position:sticky;top:78px}
+  #right{flex:1;min-width:330px;max-height:calc(100vh - 100px);overflow-y:auto;
+    background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:12px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #right::-webkit-scrollbar{width:8px}
+  #right::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);border-radius:8px}
+  #right::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.22)}
+  #right::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- 플레이어 ---------- */
+  .pwrap{border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--border);
+    box-shadow:0 14px 48px rgba(0,0,0,.55)}
+  #player{width:100%;aspect-ratio:16/9}
+  .prow{display:flex;align-items:center;gap:12px;margin-top:10px}
+  #pbar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.1);cursor:pointer;overflow:hidden}
+  #pfill{height:100%;width:0;border-radius:6px;background:var(--grad);transition:width .2s linear}
+  #ptime{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  #origlink{margin-top:10px}
+  #origlink a{display:inline-flex;align-items:center;gap:6px;background:var(--card);
+    border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:12.5px;
+    font-weight:600;color:var(--mut);text-decoration:none;transition:.18s}
+  #origlink a:hover{color:var(--tx);border-color:var(--border2);background:var(--card2)}
+
+  /* ---------- 지금 문장 ---------- */
+  #now{margin-top:14px;border-radius:18px;padding:18px 20px;min-height:104px;
+    border:1.5px solid transparent;
+    background:linear-gradient(var(--solid),var(--solid)) padding-box,
+               linear-gradient(120deg,rgba(129,140,248,.55),rgba(34,211,238,.4)) border-box;
+    box-shadow:0 10px 36px rgba(0,0,0,.4)}
+  #now .tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc2);margin-bottom:8px}
+  #now .ja{font-size:24px;line-height:1.85;font-weight:650;letter-spacing:-.01em}
+  #now .ko{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.6}
+  #now .hint{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
+
+  /* ---------- 자막 목록 ---------- */
+  #status{font-size:11.5px;color:var(--dim);padding:4px 8px 10px;letter-spacing:.02em}
+  #status::before{content:'●';color:var(--acc2);font-size:8px;margin-right:7px;vertical-align:1.5px}
+  .line{position:relative;padding:12px 14px 12px 18px;border-radius:14px;cursor:pointer;
+    border:1px solid transparent;margin-bottom:5px;
+    transition:background .18s,border-color .18s,opacity .35s,transform .1s;
+    animation:rise .45s ease backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .line:hover{background:var(--card);border-color:var(--border)}
+  .line:active{transform:scale(.99)}
+  .line.past{opacity:.38}
+  .line.active{background:var(--grad-soft);border-color:rgba(129,140,248,.5);
+    box-shadow:0 4px 26px rgba(129,140,248,.13)}
+  .line.active::before{content:'';position:absolute;left:6px;top:14%;bottom:14%;width:3px;
+    border-radius:3px;background:var(--grad)}
+  .line.looped{border-color:rgba(34,211,238,.55)}
+  .line.looped::after{content:'';position:absolute;inset:-1px;border-radius:14px;pointer-events:none;
+    animation:loopRing 2s ease-in-out infinite}
+  @keyframes loopRing{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.28)}50%{box-shadow:0 0 0 6px rgba(34,211,238,0)}}
+  .line .meta{display:flex;gap:8px;align-items:center;margin-bottom:5px}
+  .line .num{font-size:10.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.06);padding:2px 7px;border-radius:6px}
+  .line .ts{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .line .ja{font-size:17.5px;line-height:2;letter-spacing:-.01em}
+  .line .ko{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.6}
+  body.noko .ko{display:none}
+  .yomi{color:var(--yomi);font-size:.74em;font-weight:500;margin:0 1px}
+  .yg{white-space:nowrap}
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width:860px){
+    main{flex-direction:column;padding:14px 14px 104px;gap:14px}
+    #left{position:static;width:100%;min-width:0}
+    #right{width:100%;min-width:0;max-height:none}
+    header{padding:10px 14px;background:rgba(9,12,21,.97)}
+    .vtitle{display:none}
+    .ctrl{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:wrap;justify-content:center;
+      gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+      background:rgba(8,11,20,.9);
+      backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+      border-top:1px solid var(--border)}
+    .seg button{padding:6px 9px;font-size:12px}
+    .pill{padding:8px 12px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="backlink" href="index.html?list">← 목록</a>
+  <div class="logo">닛폰 쉐도잉<small>한자 · 히라가나 · 한국어</small></div>
+  <div class="vtitle" id="vtitle"></div>
+  <div class="ctrl">
+    <span class="seg" id="rateSeg" title="재생 속도">
+      <button data-rate="0.5">0.5×</button>
+      <button data-rate="0.75">0.75×</button>
+      <button data-rate="1" class="on">1×</button>
+    </span>
+    <button id="btnLoop" class="pill" title="현재 문장 무한 반복">루프 OFF</button>
+    <button id="btnTR" class="pill on" title="한국어 해설 숨기기/보이기">해설 ON</button>
+  </div>
+</header>
+<noscript><div class="ns">⚠️ 재생·반복 기능은 자바스크립트가 필요해요. 파일 미리보기로 여신 경우, 링크를 <b>사파리</b>에서 열어주세요. 자막·히라가나·해석은 아래 목록에 다 들어 있어요.</div></noscript>
+<main>
+  <section id="left">
+    <div class="pwrap"><div id="player"></div></div>
+    <div class="prow" id="prow">
+      <div id="pbar"><div id="pfill"></div></div>
+      <div id="ptime">--:--</div>
+    </div>
+    <div id="origlink"><a id="olink" href="https://www.youtube.com/watch?v=LVdUZDoE0qk" target="_blank" rel="noopener">원본 영상에서 재생 ↗</a></div>
+    <div id="now">
+      <div class="tag" id="nowTag">준비 중…</div>
+      <div class="ja" id="nowJa"></div>
+      <div class="ko" id="nowKo"></div>
+      <div class="hint">줄을 탭하면 그 문장만 반복 + 0.75× 속도로 천천히 들려줘요 — 따라 말하기(쉐도잉)에 좋아요.</div>
+    </div>
+  </section>
+  <section id="right">
+    <div id="status">자막 목록</div>
+    <div id="lines">
+<div class="line" data-i="0"><div class="meta"><span class="num">01</span><span class="ts">00:03</span></div><div class="ja">これからは<span class="yg">家族<span class="yomi">(かぞく)</span></span>としてよろしく。お</div><div class="ko">앞으로는 가족으로서 감사합니다. 오</div></div>
+<div class="line" data-i="1"><div class="meta"><span class="num">02</span><span class="ts">00:06</span></div><div class="ja"><span class="yg">兄ちゃん<span class="yomi">(にいちゃん)</span></span>。</div><div class="ko">오빠.</div></div>
+<div class="line" data-i="2"><div class="meta"><span class="num">03</span><span class="ts">00:07</span></div><div class="ja">ふ、ちょっと<span class="yg">待て<span class="yomi">(まて)</span></span>。</div><div class="ko">후, 잠시만 기다려.</div></div>
+<div class="line" data-i="3"><div class="meta"><span class="num">04</span><span class="ts">00:12</span></div><div class="ja">ただのファン[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]と<span class="yg">推し<span class="yomi">(おし)</span></span>じゃない。<span class="yg">妹<span class="yomi">(いもうと)</span></span></div><div class="ko">단지 팬 [음악]이라고 추측이 아니다. 여동생</div></div>
+<div class="line" data-i="4"><div class="meta"><span class="num">05</span><span class="ts">00:14</span></div><div class="ja">になるんだ。</div><div class="ko">된다.</div></div>
+<div class="line" data-i="5"><div class="meta"><span class="num">06</span><span class="ts">00:15</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>がいっぱい。</div><div class="ko">내가 가득.</div></div>
+<div class="line" data-i="6"><div class="meta"><span class="num">07</span><span class="ts">00:17</span></div><div class="ja">メルティストロベリーの<span class="yg">白い<span class="yomi">(しろい)</span></span>あわゆき</div><div class="ko">멜티스트로베리의 하얀 아와유키</div></div>
+<div class="line" data-i="7"><div class="meta"><span class="num">08</span><span class="ts">00:19</span></div><div class="ja">です。フワフワ。</div><div class="ko">입니다. 솜털.</div></div>
+<div class="line" data-i="8"><div class="meta"><span class="num">09</span><span class="ts">00:21</span></div><div class="ja">さすがメルスト<span class="yg">不動<span class="yomi">(ふどう)</span></span>のセンター。</div><div class="ko">과연 멜스트 부동의 센터.</div></div>
+<div class="line" data-i="9"><div class="meta"><span class="num">10</span><span class="ts">00:23</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>にはとてもじゃないけど<span class="yg">越え<span class="yomi">(こえ)</span></span>られない。</div><div class="ko">나에게는 굉장하지 않지만 넘을 수 없다.</div></div>
+<div class="line" data-i="10"><div class="meta"><span class="num">11</span><span class="ts">00:27</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>のことなんか<span class="yg">誰<span class="yomi">(だれ)</span></span>も<span class="yg">見<span class="yomi">(み)</span></span>ていない。でも<span class="yg">子供<span class="yomi">(こども)</span></span></div><div class="ko">내 일은 아무도 보지 못했습니다. 하지만 아이</div></div>
+<div class="line" data-i="11"><div class="meta"><span class="num">12</span><span class="ts">00:31</span></div><div class="ja">の<span class="yg">頃<span class="yomi">(ころ)</span></span>からアイドルになるのが<span class="yg">夢<span class="yomi">(ゆめ)</span></span>で<span class="yg">諦め<span class="yomi">(あきらめ)</span></span>きれ</div><div class="ko">무렵부터 아이돌이되는 것이 꿈으로 포기할 수 있습니다.</div></div>
+<div class="line" data-i="12"><div class="meta"><span class="num">13</span><span class="ts">00:34</span></div><div class="ja">[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]なかった。</div><div class="ko">[음악] 없었다.</div></div>
+<div class="line" data-i="13"><div class="meta"><span class="num">14</span><span class="ts">00:34</span></div><div class="ja">ずっきー、<span class="yg">魅力<span class="yomi">(みりょく)</span></span>あるし、<span class="yg">越え<span class="yomi">(こえ)</span></span>られると</div><div class="ko">도키, 매력 있고 넘을 때</div></div>
+<div class="line" data-i="14"><div class="meta"><span class="num">15</span><span class="ts">00:36</span></div><div class="ja"><span class="yg">思う<span class="yomi">(おもう)</span></span>。</div><div class="ko">생각해.</div></div>
+<div class="line" data-i="15"><div class="meta"><span class="num">16</span><span class="ts">00:37</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>の<span class="yg">魅力<span class="yomi">(みりょく)</span></span>。</div><div class="ko">내 매력.</div></div>
+<div class="line" data-i="16"><div class="meta"><span class="num">17</span><span class="ts">00:39</span></div><div class="ja"><span class="yg">俺<span class="yomi">(おれ)</span></span>の<span class="yg">心<span class="yomi">(こころ)</span></span>の<span class="yg">中<span class="yomi">(なか)</span></span>でずっきーはセンターだけど、</div><div class="ko">내 마음 속에서 도키는 센터이지만,</div></div>
+<div class="line" data-i="17"><div class="meta"><span class="num">18</span><span class="ts">00:42</span></div><div class="ja">みんなにもそう<span class="yg">思っ<span class="yomi">(おもっ)</span></span>てもらいたいんだ。<span class="yg">俺<span class="yomi">(おれ)</span></span></div><div class="ko">모두에게 그렇게 생각해 주었으면 한다. 나</div></div>
+<div class="line" data-i="18"><div class="meta"><span class="num">19</span><span class="ts">00:44</span></div><div class="ja">がずっきーをセンターにする。</div><div class="ko">가 도키를 센터로 한다.</div></div>
+<div class="line" data-i="19"><div class="meta"><span class="num">20</span><span class="ts">00:48</span></div><div class="ja"><span class="yg">推し<span class="yomi">(おし)</span></span>の<span class="yg">幸せ<span class="yomi">(しあわせ)</span></span>はファンの<span class="yg">幸せ<span class="yomi">(しあわせ)</span></span>だよ。</div><div class="ko">추측의 행복은 팬들의 행복이다.</div></div>
+<div class="line" data-i="20"><div class="meta"><span class="num">21</span><span class="ts">00:50</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>、<span class="yg">全力<span class="yomi">(ぜんりょく)</span></span>でアイドルをやりたい。</div><div class="ko">나, 전력으로 아이돌을 하고 싶다.</div></div>
+<div class="line" data-i="21"><div class="meta"><span class="num">22</span><span class="ts">00:53</span></div><div class="ja">あなたにしか<span class="yg">出せ<span class="yomi">(だせ)</span></span>ない<span class="yg">魅力<span class="yomi">(みりょく)</span></span>があるはずだ</div><div class="ko">당신에게만 낼 수 있는 매력이 있을 것이다</div></div>
+<div class="line" data-i="22"><div class="meta"><span class="num">23</span><span class="ts">00:55</span></div><div class="ja">よ。<span class="yg">子供<span class="yomi">(こども)</span></span>の[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]<span class="yg">頃<span class="yomi">(ごろ)</span></span>やったでしょ。</div><div class="ko">요. 아이의 [음악] 무렵 했지.</div></div>
+<div class="line" data-i="23"><div class="meta"><span class="num">24</span><span class="ts">00:57</span></div><div class="ja"><span class="yg">最後<span class="yomi">(さいご)</span></span>までちゃんとやらなきゃ。</div><div class="ko">끝까지 제대로 하지 않으면.</div></div>
+<div class="line" data-i="24"><div class="meta"><span class="num">25</span><span class="ts">00:59</span></div><div class="ja">ずっきー。</div><div class="ko">도키-.</div></div>
+<div class="line" data-i="25"><div class="meta"><span class="num">26</span><span class="ts">00:59</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>はアイドルなんだ。</div><div class="ko">나는 우상이야.</div></div>
+<div class="line" data-i="26"><div class="meta"><span class="num">27</span><span class="ts">01:01</span></div><div class="ja"><span class="yg">頑張れ<span class="yomi">(がんばれ)</span></span>ずっきー。</div><div class="ko">최선을 다할 수 있습니다.</div></div>
+<div class="line" data-i="27"><div class="meta"><span class="num">28</span><span class="ts">01:04</span></div><div class="ja">センターで<span class="yg">輝く<span class="yomi">(かがやく)</span></span>[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]<span class="yg">姿<span class="yomi">(すがた)</span></span>を<span class="yg">君<span class="yomi">(きみ)</span></span>に<span class="yg">見せ<span class="yomi">(みせ)</span></span></div><div class="ko">센터에서 빛나는 [음악] 모습을 너에게 보여</div></div>
+<div class="line" data-i="28"><div class="meta"><span class="num">29</span><span class="ts">01:06</span></div><div class="ja">たい。</div><div class="ko">싶어.</div></div>
+<div class="line" data-i="29"><div class="meta"><span class="num">30</span><span class="ts">01:08</span></div><div class="ja"><span class="yg">私<span class="yomi">(わたし)</span></span>をセンター[<span class="yg">音楽<span class="yomi">(おんがく)</span></span>]にすると<span class="yg">誓い<span class="yomi">(ちかい)</span></span>ます</div><div class="ko">나를 센터[음악]으로 만들면 맹세</div></div>
+<div class="line" data-i="30"><div class="meta"><span class="num">31</span><span class="ts">01:10</span></div><div class="ja">か。</div><div class="ko">?</div></div>
+    </div>
+  </section>
+</main>
+
+<script>window.STUDY = {"vid": "LVdUZDoE0qk", "title": "TVアニメ『私をセンターにすると誓いますか？』｜【PV第１弾】", "lines": [{"s": 3.58, "e": 7.26, "ja": "これからは家族としてよろしく。お", "ko": "앞으로는 가족으로서 감사합니다. 오"}, {"s": 6.54, "e": 11.22, "ja": "兄ちゃん。", "ko": "오빠."}, {"s": 7.26, "e": 11.22, "ja": "ふ、ちょっと待て。", "ko": "후, 잠시만 기다려."}, {"s": 12.7, "e": 15.42, "ja": "ただのファン[音楽]と推しじゃない。妹", "ko": "단지 팬 [음악]이라고 추측이 아니다. 여동생"}, {"s": 14.74, "e": 17.26, "ja": "になるんだ。", "ko": "된다."}, {"s": 15.42, "e": 19.94, "ja": "私がいっぱい。", "ko": "내가 가득."}, {"s": 17.26, "e": 20.74, "ja": "メルティストロベリーの白いあわゆき", "ko": "멜티스트로베리의 하얀 아와유키"}, {"s": 19.94, "e": 23.7, "ja": "です。フワフワ。", "ko": "입니다. 솜털."}, {"s": 21.94, "e": 27.7, "ja": "さすがメルスト不動のセンター。", "ko": "과연 멜스트 부동의 센터."}, {"s": 23.7, "e": 31.42, "ja": "私にはとてもじゃないけど越えられない。", "ko": "나에게는 굉장하지 않지만 넘을 수 없다."}, {"s": 27.7, "e": 34.06, "ja": "私のことなんか誰も見ていない。でも子供", "ko": "내 일은 아무도 보지 못했습니다. 하지만 아이"}, {"s": 31.42, "e": 34.82, "ja": "の頃からアイドルになるのが夢で諦めきれ", "ko": "무렵부터 아이돌이되는 것이 꿈으로 포기할 수 있습니다."}, {"s": 34.06, "e": 36.54, "ja": "[音楽]なかった。", "ko": "[음악] 없었다."}, {"s": 34.82, "e": 37.18, "ja": "ずっきー、魅力あるし、越えられると", "ko": "도키, 매력 있고 넘을 때"}, {"s": 36.54, "e": 39.14, "ja": "思う。", "ko": "생각해."}, {"s": 37.18, "e": 42.14, "ja": "私の魅力。", "ko": "내 매력."}, {"s": 39.14, "e": 44.3, "ja": "俺の心の中でずっきーはセンターだけど、", "ko": "내 마음 속에서 도키는 센터이지만,"}, {"s": 42.14, "e": 47.81, "ja": "みんなにもそう思ってもらいたいんだ。俺", "ko": "모두에게 그렇게 생각해 주었으면 한다. 나"}, {"s": 44.3, "e": 48.08, "ja": "がずっきーをセンターにする。", "ko": "가 도키를 센터로 한다."}, {"s": 48.08, "e": 53.08, "ja": "推しの幸せはファンの幸せだよ。", "ko": "추측의 행복은 팬들의 행복이다."}, {"s": 50.84, "e": 55.2, "ja": "私、全力でアイドルをやりたい。", "ko": "나, 전력으로 아이돌을 하고 싶다."}, {"s": 53.08, "e": 57.72, "ja": "あなたにしか出せない魅力があるはずだ", "ko": "당신에게만 낼 수 있는 매력이 있을 것이다"}, {"s": 55.2, "e": 59.24, "ja": "よ。子供の[音楽]頃やったでしょ。", "ko": "요. 아이의 [음악] 무렵 했지."}, {"s": 57.72, "e": 59.72, "ja": "最後までちゃんとやらなきゃ。", "ko": "끝까지 제대로 하지 않으면."}, {"s": 59.24, "e": 61.36, "ja": "ずっきー。", "ko": "도키-."}, {"s": 59.72, "e": 64.12, "ja": "私はアイドルなんだ。", "ko": "나는 우상이야."}, {"s": 61.36, "e": 66.68, "ja": "頑張れずっきー。", "ko": "최선을 다할 수 있습니다."}, {"s": 64.12, "e": 68.6, "ja": "センターで輝く[音楽]姿を君に見せ", "ko": "센터에서 빛나는 [음악] 모습을 너에게 보여"}, {"s": 66.68, "e": 70.44, "ja": "たい。", "ko": "싶어."}, {"s": 68.6, "e": 72.48, "ja": "私をセンター[音楽]にすると誓います", "ko": "나를 센터[음악]으로 만들면 맹세"}, {"s": 70.44, "e": 72.48, "ja": "か。", "ko": "?"}]};</script>
+<script>
+const STUDY = window.STUDY;
+const $ = id => document.getElementById(id);
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let player = null, rows = [], active = -1, loopIdx = null, playing = false;
+let readyFired = false, plainDone = false;
+let curRate = parseFloat(localStorage.getItem('ns_rate') || '1') || 1;
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(t){t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+
+// ---------- 재생 속도 (세그먼트) ----------
+function setRateUI(v){
+  document.querySelectorAll('#rateSeg button').forEach(b =>
+    b.classList.toggle('on', parseFloat(b.dataset.rate) === v));
+}
+function applyRate(){ if(player && !plainDone){ try{ player.setPlaybackRate(curRate); }catch(e){} } }
+function setRate(v, save){
+  curRate = v; setRateUI(v); applyRate();
+  if(save) localStorage.setItem('ns_rate', String(v));
+}
+document.querySelectorAll('#rateSeg button').forEach(b =>
+  b.addEventListener('click', () => setRate(parseFloat(b.dataset.rate), true)));
+setRateUI(curRate);
+
+// ---------- 자막 행 (정적 HTML로 이미 렌더됨 — JS는 상호작용만 담당) ----------
+function buildRows(){
+  rows = [...document.querySelectorAll('.line')].map((el,i)=>({
+    el, html: el.querySelector('.ja').innerHTML, data: STUDY.lines[i]
+  }));
+  rows.forEach((r,i)=>{
+    r.el.addEventListener('click', ()=>seekLine(i));
+    r.el.style.animationDelay = Math.min(i*35, 700) + 'ms';
+  });
+  $('vtitle').innerHTML = esc(STUDY.title) + ' · <a href="https://www.youtube.com/watch?v='+STUDY.vid+'" target="_blank" rel="noopener">원본 영상 ↗</a>';
+  $('status').textContent = '자막 ' + rows.length + '줄 · 줄을 탭하면 그 구간을 반복해요';
+}
+
+// ---------- 플레이어 ----------
+function loadYT(){
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady = function(){
+    try{
+      player = new YT.Player('player',{
+        videoId: STUDY.vid,
+        playerVars:{rel:0,playsinline:1,modestbranding:1,iv_load_policy:3},
+        events:{onReady:onReady,onStateChange:onState,onError:onErr}
+      });
+    }catch(e){ plainEmbed('플레이어 초기화 실패'); return; }
+  };
+  // 어떤 이유로든 API가 준비되지 않으면 10초 후 단순 embed로 전환 (아이폰 포함)
+  setTimeout(()=>{ if(!readyFired&&!plainDone) plainEmbed(isIOS?'iPhone에서는 API 재생이 제한될 수 있어요':'플레이어가 10초간 응답 없음'); },10000);
+}
+function plainEmbed(reason){
+  if(plainDone) return;
+  plainDone = true;
+  const iv = document.createElement('iframe');
+  iv.src = 'https://www.youtube.com/embed/'+STUDY.vid+'?playsinline=1&rel=0&modestbranding=1';
+  iv.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iv.allowFullscreen = true;
+  iv.style.cssText = 'width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000';
+  const ph = document.getElementById('player');
+  if(ph) ph.replaceWith(iv);
+  const prow = $('prow'); if(prow) prow.style.display = 'none';
+  $('nowTag').textContent = 'ℹ️ 단순 재생 모드' + (reason ? ' — ' + reason : '');
+  $('nowKo').textContent = '위 플레이어에서 재생은 되지만 반복·속도 조절·자동 동기화는 꺼집니다. 자막 학습(한자+히라가나+해석)은 그대로 사용 가능. 그래도 안 되면 "원본 영상에서 재생"을 눌러주세요.';
+}
+function onErr(e){
+  const msgs = {2:'잘못된 영상 ID',5:'HTML5 재생 오류',100:'영상을 찾을 수 없거나 비공개',
+    101:'이 영상은 외부 사이트 삽입이 차단되었어요',150:'이 영상은 외부 사이트 삽입이 차단되었어요',
+    153:'플레이어 구성 오류'};
+  plainEmbed(msgs[e.data] || ('오류 ' + e.data));
+}
+function onReady(){
+  readyFired = true;
+  setInterval(tick, 200);
+  applyRate();
+  paintNow(active);
+}
+function onState(e){ playing = (e.data === YT.PlayerState.PLAYING); }
+function tick(){
+  if(plainDone || !player || !player.getCurrentTime) return;
+  let t; try{ t = player.getCurrentTime(); }catch(e){ return; }
+  // 진행바
+  let dur = 0; try{ dur = player.getDuration ? player.getDuration() : 0; }catch(e){}
+  if(dur > 0){
+    $('pfill').style.width = Math.min(100, t/dur*100) + '%';
+    $('ptime').textContent = fmt(t) + ' / ' + fmt(dur);
+  }
+  // 루프: 선택 줄 구간 밖으로 벗어나면 다시 시작
+  if(loopIdx != null){
+    const L = STUDY.lines[loopIdx];
+    if(t >= L.e - 0.03 || t < L.s - 0.5){ try{player.seekTo(L.s+0.01,true);player.playVideo();}catch(e){} }
+  }
+  // 현재 줄 찾기
+  let idx = -1;
+  for(let i=0;i<STUDY.lines.length;i++){
+    const L = STUDY.lines[i];
+    if(t >= L.s-0.2 && t < L.e+0.3){ idx = i; break; }
+    if(t < L.s-0.2){ idx = i-1; break; } // 사이 구간: 마지막 줄 유지
+  }
+  if(idx !== active){ setActive(idx); }
+}
+function setActive(idx){
+  if(active >= 0 && rows[active]) rows[active].el.classList.remove('active');
+  active = idx;
+  rows.forEach((r,i) => r.el.classList.toggle('past', idx >= 0 && i < idx));
+  if(idx >= 0 && rows[idx]){
+    rows[idx].el.classList.add('active');
+    if(playing) rows[idx].el.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  paintNow(idx);
+}
+function paintNow(idx){
+  const t = (player && player.getCurrentTime) ? player.getCurrentTime() : 0;
+  const nextIdx = idx >= 0 ? idx : rows.findIndex(r => r.data && r.data.s > t);
+  if(nextIdx < 0) return;
+  const r = rows[nextIdx];
+  $('nowTag').textContent = idx >= 0 ? '▶ 지금 이 문장' : '다음 문장 미리보기';
+  $('nowJa').innerHTML = r.html;
+  $('nowKo').textContent = r.data.ko;
+}
+function seekLine(i){
+  if(plainDone || !player) return;
+  const L = STUDY.lines[i];
+  try{ player.seekTo(L.s+0.01,true); player.playVideo(); }catch(e){ return; }
+  setLoop(loopIdx === i ? null : i);
+}
+function setLoop(i){
+  loopIdx = i;
+  rows.forEach(r => r.el.classList.remove('looped'));
+  const b = $('btnLoop');
+  if(i == null){ b.textContent = '루프 OFF'; b.classList.remove('on'); }
+  else{
+    b.textContent = '루프 ON'; b.classList.add('on');
+    rows[i].el.classList.add('looped');
+    setRate(0.75, true);
+  }
+}
+
+// ---------- 진행바 클릭 이동 ----------
+$('pbar').addEventListener('click', e => {
+  if(plainDone || !player) return;
+  let dur = 0; try{ dur = player.getDuration(); }catch(err){}
+  if(!dur) return;
+  const r = $('pbar').getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  try{ player.seekTo(frac * dur, true); }catch(err){}
+});
+
+// ---------- 컨트롤 ----------
+$('btnLoop').addEventListener('click', () => {
+  if(plainDone) return;
+  if(loopIdx == null){
+    // 지금 재생 위치의 줄을 루프
+    let t = 0; try{ t = player ? player.getCurrentTime() : 0; }catch(e){}
+    let idx = 0;
+    for(let i=0;i<STUDY.lines.length;i++){ if(t >= STUDY.lines[i].s-0.5){ idx = i; } }
+    setLoop(idx);
+  } else setLoop(null);
+});
+$('btnTR').addEventListener('click', () => {
+  document.body.classList.toggle('noko');
+  const on = !document.body.classList.contains('noko');
+  $('btnTR').textContent = on ? '해설 ON' : '해설 OFF';
+  $('btnTR').classList.toggle('on', on);
+  localStorage.setItem('ns_noko', on ? '0' : '1');
+});
+// 설정 복원 (해설 ON/OFF)
+if(localStorage.getItem('ns_noko') === '1'){
+  document.body.classList.add('noko');
+  $('btnTR').textContent = '해설 OFF';
+  $('btnTR').classList.remove('on');
+}
+
+// ---------- 키보드 (데스크톱) ----------
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement || {}).tagName || '';
+  if(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(tag)) return;
+  if(plainDone || !player) return;
+  if(e.code === 'Space'){ e.preventDefault(); try{ playing ? player.pauseVideo() : player.playVideo(); }catch(err){} }
+  else if(e.code === 'ArrowRight'){ try{ player.seekTo(player.getCurrentTime()+5, true); }catch(err){} }
+  else if(e.code === 'ArrowLeft'){ try{ player.seekTo(Math.max(0, player.getCurrentTime()-5), true); }catch(err){} }
+});
+
+buildRows();
+loadYT();
+</script>
+</body>
+</html>
